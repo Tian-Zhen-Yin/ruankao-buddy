@@ -20,6 +20,33 @@
 
 ---
 
+## 🖼️ 界面预览
+
+<table>
+  <tr>
+    <td align="center" width="50%">
+      <a href="https://tian-zhen-yin.github.io/ruankao-buddy/"><img src="docs/images/handbook-home.png" alt="在线备考手册首页" width="100%"/></a><br/>
+      <sub><b>📘 零门槛在线备考手册</b>（11 页三科全覆盖 · 免安装直读）</sub>
+    </td>
+    <td align="center" width="50%">
+      <a href="https://tian-zhen-yin.github.io/ruankao-buddy/arch-mindmap.html"><img src="docs/images/handbook-mindmap.png" alt="选择题知识点全景脑图" width="100%"/></a><br/>
+      <sub><b>🧠 选择题知识点全景脑图</b>（三档考频 · 交互缩放检索）</sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="50%">
+      <img src="docs/images/app-dashboard.png" alt="本地系统今日学习与能力画像" width="100%"/><br/>
+      <sub><b>⚔️ 本地备考大厅</b>（RPG 血量经验 · 五维能力画像 · 每日任务）</sub>
+    </td>
+    <td align="center" width="50%">
+      <img src="docs/images/app-plan.png" alt="反内卷弹性学习计划" width="100%"/><br/>
+      <sub><b>📅 弹性学习计划</b>（15 秒分流 · 休息护盾 · 断档无痛重排）</sub>
+    </td>
+  </tr>
+</table>
+
+---
+
 ## ✨ 为什么做这个项目？
 
 备考**软考高级·系统架构设计师**时，常见三大痛点：
