@@ -4,17 +4,17 @@
 
 **一款助作者一次通关「软考系统架构设计师」的 AI + RPG 全栈备考系统 & 零门槛开源在线备考手册**
 
-[![CI](https://github.com/Tian-Zhen-Yin/study_hub/actions/workflows/ci.yml/badge.svg)](https://github.com/Tian-Zhen-Yin/study_hub/actions/workflows/ci.yml)
-[![Pages](https://github.com/Tian-Zhen-Yin/study_hub/actions/workflows/pages.yml/badge.svg)](https://tian-zhen-yin.github.io/study_hub/)
+[![CI](https://github.com/Tian-Zhen-Yin/ruankao-buddy/actions/workflows/ci.yml/badge.svg)](https://github.com/Tian-Zhen-Yin/ruankao-buddy/actions/workflows/ci.yml)
+[![Pages](https://github.com/Tian-Zhen-Yin/ruankao-buddy/actions/workflows/pages.yml/badge.svg)](https://tian-zhen-yin.github.io/ruankao-buddy/)
 [![Java](https://img.shields.io/badge/Java-17%2B-orange?logo=openjdk)](https://adoptium.net/)
 [![Spring Boot](https://img.shields.io/badge/Spring%20Boot-3.2-brightgreen?logo=springboot)](https://spring.io/projects/spring-boot)
 [![License](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](LICENSE)
 
-[**📘 零门槛在线备考手册（免安装直读）**](https://tian-zhen-yin.github.io/study_hub/) ·
+[**📘 零门槛在线备考手册（免安装直读）**](https://tian-zhen-yin.github.io/ruankao-buddy/) ·
 [**🚀 1 分钟本地启动**](#-1-分钟极速启动) ·
 [**🤖 接入 DeepSeek / Ollama**](#-大模型配置支持网页热切换) ·
 [**📥 导入自定义题库**](docs/question-bank-format.md) ·
-[**💬 提交反馈 / 共建**](https://github.com/Tian-Zhen-Yin/study_hub/issues)
+[**💬 提交反馈 / 共建**](https://github.com/Tian-Zhen-Yin/ruankao-buddy/issues)
 
 </div>
 
@@ -35,13 +35,13 @@
 
 ### 方式一：📘 零门槛在线备考手册（适合所有考友，手机/电脑点开即用）
 
-无需安装任何环境，直接访问 👉 **[https://tian-zhen-yin.github.io/study_hub/](https://tian-zhen-yin.github.io/study_hub/)**（支持夜间模式、字号缩放、进度本地保存与自定义考试倒计时）：
+无需安装任何环境，直接访问 👉 **[https://tian-zhen-yin.github.io/ruankao-buddy/](https://tian-zhen-yin.github.io/ruankao-buddy/)**（支持夜间模式、字号缩放、进度本地保存与自定义考试倒计时）：
 
 | 模块 | 页面 | 核心内容 |
 | :--- | :--- | :--- |
-| **✍️ 论文武器库** | [论文冲刺总集](https://tian-zhen-yin.github.io/study_hub/sprint.html) · [8 篇硬限范文](https://tian-zhen-yin.github.io/study_hub/essays.html) · [移动端背诵卡](https://tian-zhen-yin.github.io/study_hub/recite.html) · [六段式骨架](https://tian-zhen-yin.github.io/study_hub/backbone.html) · [15 服务架构图](https://tian-zhen-yin.github.io/study_hub/arch.html) | 唯一项目事实卡口径、摘要 ≤300 / 正文 ≤2500 机考裁剪终稿、17 张核心理论卡、反 AI 模板护城河细节 |
-| **🧩 案例分析** | [案例高频 34 卡](https://tian-zhen-yin.github.io/study_hub/case-drills.html) · [Redis 专项精练](https://tian-zhen-yin.github.io/study_hub/redis-drill.html) · [案例考点脑图](https://tian-zhen-yin.github.io/study_hub/case-mindmap.html) | 质量属性效用树、ATAM 权衡分析、缓存击穿/穿透/雪崩对比、主从同步与微服务治理套路 |
-| **📚 综合与冲刺** | [核心高频考点 ★5](https://tian-zhen-yin.github.io/study_hub/core-knowledge.html) · [选择题全景脑图](https://tian-zhen-yin.github.io/study_hub/arch-mindmap.html) · [考前一小时清单](https://tian-zhen-yin.github.io/study_hub/final-hour.html) | 大纲五星级速记卡片、交互式全书脑图、单页可打印考前 60 分钟极速核查清单 |
+| **✍️ 论文武器库** | [论文冲刺总集](https://tian-zhen-yin.github.io/ruankao-buddy/sprint.html) · [8 篇硬限范文](https://tian-zhen-yin.github.io/ruankao-buddy/essays.html) · [移动端背诵卡](https://tian-zhen-yin.github.io/ruankao-buddy/recite.html) · [六段式骨架](https://tian-zhen-yin.github.io/ruankao-buddy/backbone.html) · [15 服务架构图](https://tian-zhen-yin.github.io/ruankao-buddy/arch.html) | 唯一项目事实卡口径、摘要 ≤300 / 正文 ≤2500 机考裁剪终稿、17 张核心理论卡、反 AI 模板护城河细节 |
+| **🧩 案例分析** | [案例高频 34 卡](https://tian-zhen-yin.github.io/ruankao-buddy/case-drills.html) · [Redis 专项精练](https://tian-zhen-yin.github.io/ruankao-buddy/redis-drill.html) · [案例考点脑图](https://tian-zhen-yin.github.io/ruankao-buddy/case-mindmap.html) | 质量属性效用树、ATAM 权衡分析、缓存击穿/穿透/雪崩对比、主从同步与微服务治理套路 |
+| **📚 综合与冲刺** | [核心高频考点 ★5](https://tian-zhen-yin.github.io/ruankao-buddy/core-knowledge.html) · [选择题全景脑图](https://tian-zhen-yin.github.io/ruankao-buddy/arch-mindmap.html) · [考前一小时清单](https://tian-zhen-yin.github.io/ruankao-buddy/final-hour.html) | 大纲五星级速记卡片、交互式全书脑图、单页可打印考前 60 分钟极速核查清单 |
 
 ---
 
@@ -107,8 +107,8 @@ flowchart TB
 前置要求：**JDK 17+**、**Maven 3.8+**（默认使用内置 H2 文件库 `./data/studyhub.mv.db` + 内置示例题库与知识图谱 + Mock AI，开箱即用）：
 
 ```bash
-git clone https://github.com/Tian-Zhen-Yin/study_hub.git
-cd study_hub
+git clone https://github.com/Tian-Zhen-Yin/ruankao-buddy.git
+cd ruankao-buddy
 
 # macOS / Linux（首次自动构建并启动）
 ./scripts/start.sh
@@ -126,8 +126,8 @@ scripts\start.bat
 ### 方式 B：Docker Compose 一键部署（推荐长期使用，含 MySQL 8）
 
 ```bash
-git clone https://github.com/Tian-Zhen-Yin/study_hub.git
-cd study_hub
+git clone https://github.com/Tian-Zhen-Yin/ruankao-buddy.git
+cd ruankao-buddy
 
 cp .env.example .env
 # 按需修改 .env 中的数据库密码与大模型 API Key（不改也可先用 Mock 模式启动）
@@ -179,7 +179,7 @@ OPENAI_MODEL=qwen2.5:7b \
 ## 📁 目录结构
 
 ```text
-study_hub/
+ruankao-buddy/
 ├── src/
 │   ├── main/java/com/studyhub/
 │   │   ├── ai/            # 多模型客户端抽象、路由注册表、Prompt 与缓存
@@ -237,7 +237,7 @@ study_hub/
 
 - 本项目为作者备考软考系统架构设计师期间自行开发的学习工具与原创备考笔记汇总，**不内置任何受版权保护的商业题库或培训机构付费原题**。
 - 当前版本定位为**个人本地/私有环境自部署学习应用**（未内置多用户鉴权）；若部署在公网服务器，建议在 Nginx/Caddy 反向代理层开启 Basic Auth 或 IP 白名单访问控制。
-- 如发现内容存在疏漏、错别字或潜在版权争议，欢迎提交 [Issue](https://github.com/Tian-Zhen-Yin/study_hub/issues) 告知，我会第一时间核查处理。
+- 如发现内容存在疏漏、错别字或潜在版权争议，欢迎提交 [Issue](https://github.com/Tian-Zhen-Yin/ruankao-buddy/issues) 告知，我会第一时间核查处理。
 
 ---
 
@@ -245,7 +245,7 @@ study_hub/
 
 欢迎所有软考考友与技术同行一起完善这个项目！你可以：
 - 给仓库点一个 **⭐ Star**，让更多备考架构师的朋友看到这份免费手册；
-- 在 [Issues](https://github.com/Tian-Zhen-Yin/study_hub/issues) 分享你的备考踩坑、功能建议或提 Bug；
+- 在 [Issues](https://github.com/Tian-Zhen-Yin/ruankao-buddy/issues) 分享你的备考踩坑、功能建议或提 Bug；
 - 参考 [CONTRIBUTING.md](CONTRIBUTING.md) 提交 PR（代码优化、原创高质量解析、论文/案例纠错都非常欢迎）。
 
 本项目基于 [Apache License 2.0](LICENSE) 协议开源。祝你备考顺利，一次通关！🎉
