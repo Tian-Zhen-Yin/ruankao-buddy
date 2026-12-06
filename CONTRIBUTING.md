@@ -1,6 +1,6 @@
-# 贡献指南（Contributing to Study Hub）
+# 贡献指南（Contributing to 软考搭子）
 
-感谢你关注 **Study Hub**！无论是代码改进、Bug 修复、文档完善，还是原创高质量备考解析与错别字纠错，都非常欢迎你的 PR 或 Issue。
+感谢你关注 **软考搭子**！无论是代码改进、Bug 修复、文档完善，还是原创高质量备考解析与错别字纠错，都非常欢迎你的 PR 或 Issue。
 
 ---
 
@@ -8,8 +8,8 @@
 
 1. **代码与工程改进**
    - 修复前后端 Bug 或提升移动端体验
-   - 推进 v1.1 路线图任务（如 `shared/pages.js` 模块化拆分、核心 Service 单元测试、AI 论文批改器等）
-   - 优化 Prompt 模板（`src/main/resources/prompts/`）提升 AI 辅导与弱点诊断准确度
+   - 推进路线图任务（如 `shared/pages.js` 模块化拆分、核心服务单元测试补全等）
+   - 优化 Prompt 模板（`content/prompts/`）与 8 个 Skill（`agent-kit/skills/`）提升 AI 辅导与弱点诊断准确度
 2. **原创备考内容共建**
    - 完善 `data/papers/` 或在线备考手册中的错别字、知识点勘误与考场经验补充
    - 按 [docs/question-bank-format.md](docs/question-bank-format.md) 贡献**原创/教材公开概念题与高质量解析**
@@ -29,16 +29,21 @@
 
 ```bash
 # 1. Fork 并克隆仓库
-git clone https://github.com/<你的用户名>/study_hub.git
-cd study_hub
+git clone https://github.com/<你的用户名>/ruankao-buddy.git
+cd ruankao-buddy
 
 # 2. 创建特性分支
 git checkout -b feat/your-feature-name
 
-# 3. 运行全量测试（包含 H2 端到端冒烟集成测试，无需安装 MySQL）
-mvn -B test
+# 3. 安装依赖并运行全量测试（Vitest：单元测试 + 31 个黄金契约样本，内存 SQLite，无需安装任何数据库）
+pnpm install
+pnpm test
 
-# 4. 如改动了 Markdown 题库示例，验证解析器
+# 4. 类型检查与构建（生成 npm CLI 产物与四宿主 Skill 包）
+pnpm typecheck
+pnpm build
+
+# 5. 如改动了 Markdown 题库示例，验证解析器
 python3 scripts/parse_markdown_questions.py examples/sample-bank /tmp/check.json
 ```
 

@@ -46,7 +46,7 @@ footer{text-align:center;color:var(--sub);font-size:.78em;padding:18px 0}
   <button onclick="sw(this,'g5')">数字锚点 + 护城河</button>
 </nav>
 <main id="app"></main>
-<footer>骨架记忆 · 只看线索背全文 · 配套：/sprint.html /recite.html · 2026-10-12</footer>
+<footer>骨架记忆 · 只看线索背全文 · 配套：/sprint.html /recite.html</footer>
 <script>
 var EXAM=(function(){var s=localStorage.getItem("studyhub_exam_date");if(s)return new Date(s);var n=new Date(),y=n.getFullYear(),c=[y+"-05-24",y+"-11-08",(y+1)+"-05-24"];for(var i=0;i<c.length;i++)if(new Date(c[i])>n)return new Date(c[i]);return new Date((y+1)+"-05-24")})();
 function tick(){var d=Math.ceil((EXAM-new Date())/864e5);document.getElementById("cd").textContent=d>0?"⏳ 距考试 "+d+" 天":"📅 考试日"}

@@ -1,0 +1,74 @@
+﻿:root {
+  /* === Primary Colors === */
+  --primary-1: #f3f7ff; --primary-2: #ebf1ff; --primary-3: #a0c0ff;
+  --primary-4: #ccddff; --primary-5: #387bff; --primary-6: #1664ff;
+  --primary-7: #0055ff; --primary-8: #114ab9;
+  --primary: #1664ff; --primary-hover: #0055ff; --primary-ring: #1664ff;
+
+  /* === Text Colors (WCAG AA >= 4.5:1 on white & page bg) === */
+  --text-1: #0c0d0e;
+  --text-2: #1d2129;
+  --text-3: #626b7a; /* 5.38:1 on #fff, 5.10:1 on #f7f9fb */
+  --text-4: #86909c;
+  --text-fg: #0c0d0e;
+  --text-primary: #0c0d0e;
+  --text-secondary: #42464e;
+  --text-muted: #626b7a;
+
+  /* === Neutral / Border Colors === */
+  --grey-3: #d1d5da;
+  --border-1: #eaedf1; --border-2: #e1e4e8; --border-3: #d1d5da; --border-4: #959da5;
+
+  /* === Foundation / Surface === */
+  --bg-1: #ffffff;
+  --bg-page: #f7f9fb; --bg-card: #ffffff; --bg-surface: #ffffff;
+  --bg-surface-low: #fcfdfe;
+  --bg-surface-dim: #fcfdfe; --bg-surface-high: #f1f4f8;
+  --bg-surface-highest: #e8ecf1; --bg-input: #f1f4f8;
+  --bg-inverse: #1d2129; --bg-inverse-on: #ffffff;
+
+  /* === Status Colors (tuned for AA text contrast) === */
+  --success-1: #e2f5eb; --success-2: #d8f3e5; --success-5: #1ebf6f;
+  --success-6: #1f7a44; --success-7: #166534;
+  --warning-1: #fdf3de; --warning-2: #fce9c2; --warning-3: #f5c973;
+  --warning-5: #d9820b; --warning-6: #9a5b00; --warning-7: #7c4900;
+  --danger-1: #fdf5f5;  --danger-2: #feeced;  --danger-3: #fa9ea3;
+  --danger-5: #e53e3e;  --danger-6: #c42b25;  --danger-7: #a51d18;
+
+  /* === HUD / Battle Theme === */
+  --hud-bg-1: #1a1f36; --hud-bg-2: #0f1322;
+  --hud-text: #ffffff; --hud-text-dim: rgba(255,255,255,0.78);
+  --hud-text-blue: #a0c0ff;
+  --hud-bar-bg: rgba(255,255,255,0.16);
+  --hud-hp: #f65159; --hud-exp: #387bff; --hud-coin: #f5b433;
+
+  /* === Game State Colors === */
+  --color-hp: #f65159; --color-exp: #387bff; --color-coin: #f5b433;
+  --color-combo: #1ebf6f;
+
+  /* === Spacing Scale === */
+  --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px;
+  --space-5: 20px; --space-6: 24px; --space-8: 32px;
+
+  /* === Radii === */
+  --radius-sm: 6px; --radius-md: 8px; --radius-lg: 12px;
+  --radius-xl: 16px; --radius-full: 9999px;
+
+  /* === Shadows === */
+  --shadow-1: 0 1px 2px rgba(0,0,0,.04); --shadow-2: 0 2px 8px rgba(0,0,0,.06);
+  --shadow-3: 0 4px 16px rgba(0,0,0,.08); --shadow-4: 0 8px 32px rgba(0,0,0,.12);
+
+  /* === Typography (Single Source of Truth) === */
+  --font-sans: system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", "Segoe UI", sans-serif;
+  --font-mono: ui-monospace, "SFMono-Regular", "SF Mono", Menlo, Consolas, monospace;
+  --font-size-display: 36px; --font-size-h1: 28px; --font-size-h2: 22px;
+  --font-size-h3: 18px; --font-size-h4: 16px; --font-size-lead: 14px;
+  --font-size-body: 14px; --font-size-caption: 12px;
+  --line-height-display: 44px; --line-height-h1: 36px; --line-height-h2: 30px;
+  --line-height-h3: 26px; --line-height-h4: 24px; --line-height-lead: 22px;
+  --line-height-body: 22px; --line-height-caption: 18px;
+  --font-weight-regular: 400; --font-weight-medium: 500; --font-weight-semibold: 600;
+
+  /* === Transition === */
+  --transition-fast: 150ms ease; --transition-normal: 250ms ease;
+}

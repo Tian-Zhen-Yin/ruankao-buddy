@@ -1,0 +1,19 @@
+{
+  "name": "@ruankao-buddy/mcp-lite",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "./src/index.ts",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.12.0",
+    "@ruankao-buddy/core": "workspace:*",
+    "@ruankao-buddy/db": "workspace:*",
+    "zod": "^4.0.0"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  }
+}

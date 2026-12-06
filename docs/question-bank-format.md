@@ -1,12 +1,12 @@
-# 标准化题库导入指南（Markdown / PDF）
+# 标准化题库导入指南（Markdown）
 
-Study Hub 内置了「精品示例数据包」（首次启动自动加载 25 道高频选择题 + 4 道案例/论文种子题 + 17 个核心考点图谱），方便开箱即用。你可以按以下标准格式导入自己的笔记题库，也欢迎向社区贡献原创高质量题目与解析！
+软考搭子 内置了「精品示例数据包」（首次启动自动加载 25 道高频选择题 + 4 道案例/论文种子题 + 17 个核心考点图谱），方便开箱即用。你可以按以下标准格式导入自己的笔记题库，也欢迎向社区贡献原创高质量题目与解析！
 
 ---
 
 ## 一、Markdown 题库格式规范
 
-解析脚本位于 [scripts/parse_markdown_questions.py](../scripts/parse_markdown_questions.py)，单道题目之间使用 `---` 分隔。
+单道题目之间使用 `---` 分隔；内置解析器位于 `packages/core/src/importer.ts`，[scripts/parse_markdown_questions.py](../scripts/parse_markdown_questions.py) 为对照参考脚本。
 
 ### 1. 文件命名与知识域自动映射
 
@@ -62,18 +62,27 @@ D. 结合团队组织结构（康威定律）保持服务自治
 
 ---
 
-## 二、如何导入到 Study Hub
+## 二、如何导入到 软考搭子
 
-### 方式 A：通过后端接口或前端「题库管理」导入
+### 方式 A：通过 CLI 或本地 HTTP 接口导入
 
-1. 启动 Study Hub 后，打开侧边栏 **「题库管理」** 页面，或直接调用导入接口：
+1. 推荐 CLI（支持 `--dry-run` 预览，正式导入前自动备份 SQLite）：
    ```bash
-   curl -X POST "http://localhost:8080/api/questions/import/markdown?dirPath=/你的/题库目录绝对路径"
+   node packages/cli/dist/cli.js import /你的/题库目录绝对路径 --dry-run   # 预览
+   node packages/cli/dist/cli.js import /你的/题库目录绝对路径            # 正式导入
    ```
-2. 也可以先在本地用 Python 脚本预校验 Markdown 格式是否正确：
+2. 或在服务启动后（默认 `http://127.0.0.1:18080`）调用导入接口：
+   ```bash
+   curl -X POST "http://127.0.0.1:18080/api/questions/import/markdown" \
+     -H "Content-Type: application/json" \
+     -d '{"path": "/你的/题库目录绝对路径"}'
+   ```
+3. 也可以先在本地用 Python 脚本预校验 Markdown 格式是否正确：
    ```bash
    python3 scripts/parse_markdown_questions.py examples/sample-bank /tmp/check.json
    ```
+
+> 注：PDF 导入在当前 TypeScript 版本暂未支持，请先把 PDF 题库整理为上述 Markdown 格式。
 
 ### 方式 B：贡献原创题库给社区
 

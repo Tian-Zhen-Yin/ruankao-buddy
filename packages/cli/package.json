@@ -1,0 +1,29 @@
+{
+  "name": "ruankao-buddy",
+  "version": "0.1.0",
+  "description": "软考搭子 Community Edition — local exam prep engine & Lite MCP server",
+  "license": "Apache-2.0",
+  "type": "module",
+  "main": "./dist/index.js",
+  "bin": {
+    "ruankao-buddy": "./dist/cli.js"
+  },
+  "engines": {
+    "node": ">=24.15.0"
+  },
+  "dependencies": {
+    "@hono/node-server": "^1.14.1",
+    "@modelcontextprotocol/sdk": "^1.12.0",
+    "@ruankao-buddy/charts": "workspace:*",
+    "@ruankao-buddy/core": "workspace:*",
+    "@ruankao-buddy/db": "workspace:*",
+    "@ruankao-buddy/mcp-lite": "workspace:*",
+    "@ruankao-buddy/server": "workspace:*",
+    "hono": "^4.7.10",
+    "zod": "^4.0.0"
+  },
+  "scripts": {
+    "build": "tsup",
+    "typecheck": "tsc --noEmit"
+  }
+}

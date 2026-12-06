@@ -68,6 +68,7 @@ data/senior-arch-review/
 # === Tool working directories (unsuitable for external display) ===
 .video_agent/
 .v2c/
+.zcode/
 
 # ===== Uploads =====
 data/uploads/
@@ -79,8 +80,10 @@ scripts/past-exam/query-tmp.sql
 
 # ===== Local artifacts & embedded DB, do not commit =====
 backups/
+data/backup/
 extracted_pdf/
 data/studyhub*.db
+data/studyhub*.sql
 data/*.mv.db
 data/*.trace.db
 *.mv.db
@@ -94,3 +97,14 @@ scripts/quality-pass2/*.jsonl
 
 # === Trae planning artifacts (empty/placeholder, do not commit) ===
 .trae/
+
+# ===== Node / pnpm / TypeScript =====
+node_modules/
+.pnpm-store/
+*.tsbuildinfo
+legacy-java/target/
+
+# ===== Personal Xiaohongshu ops skill & generated outputs (do not commit) =====
+.agents/skills/xhs-agent-ops/
+xhs-output/
+
