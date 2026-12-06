@@ -221,49 +221,45 @@ footer a{color:var(--acc);font-weight:600}
 
   <section class="system-box">
     <div>
-      <h2>⚔️ 想要 AI 错题导师 + RPG 刷题系统？</h2>
-      <p>这份在线手册只是 <b>软考搭子（ruankao-buddy）</b> 开源项目的静态备考模块。完整版是一套基于 <b>Spring Boot 3 + 多模型 AI + SM-2 间隔重复 + RPG 游戏化</b> 的自部署备考指挥中心：</p>
+      <h2>⚔️ 想要本地刷题引擎 + 知识图谱？</h2>
+      <p>这份在线手册只是 <b>软考搭子（ruankao-buddy）</b> 开源项目的静态备考模块。开源仓库还提供了一套本地运行的备考大厅（Node.js + SQLite），支持自主导入题库与配置模型：</p>
       <ul class="feat-list">
-        <li>🎮 RPG 血量/经验/连击刷题大厅</li>
-        <li>🤖 AI 错题辅导与周期弱点诊断</li>
-        <li>🔌 支持 DeepSeek / 智谱 / 豆包 / Ollama</li>
-        <li>🧠 交互式考点知识图谱与记忆熔炉</li>
+        <li>🎮 刷题大厅、SM-2 错题复习与全真模拟</li>
+        <li>🧠 交互式 17 核考点知识图谱与记忆宫殿</li>
+        <li>🔌 支持接入 DeepSeek / 智谱 / 豆包 / Ollama 等模型</li>
+        <li>📏 机考论文 300/2500 字符数硬限本地校验</li>
       </ul>
       <div class="hero-cta">
-        <a class="btn btn-primary" style="background:var(--acc);color:#fff" href="https://github.com/Tian-Zhen-Yin/ruankao-buddy" target="_blank" rel="noopener">⭐ 前往 GitHub 获取完整源码</a>
+        <a class="btn btn-primary" style="background:var(--acc);color:#fff" href="https://github.com/Tian-Zhen-Yin/ruankao-buddy" target="_blank" rel="noopener">⭐ 前往 GitHub 获取开源源码</a>
       </div>
     </div>
     <div class="code-box">
-      <div class="code-comment"># 方式一：单 Jar 零依赖启动（内置 H2 数据库）</div>
+      <div class="code-comment"># 克隆并启动本地备考大厅（Node.js ≥ 24）</div>
       git clone https://github.com/Tian-Zhen-Yin/ruankao-buddy.git<br>
-      cd ruankao-buddy &amp;&amp; ./scripts/start.sh<br><br>
-      <div class="code-comment"># 方式二：Docker Compose 一键部署（含 MySQL 8）</div>
-      cp .env.example .env<br>
-      docker compose up -d<br><br>
-      <div class="code-comment"># 访问 http://localhost:8080 开始备考！</div>
+      cd ruankao-buddy &amp;&amp; pnpm install &amp;&amp; pnpm build<br><br>
+      <div class="code-comment"># 启动本地服务</div>
+      node packages/cli/dist/cli.js serve<br><br>
+      <div class="code-comment"># 访问 http://127.0.0.1:18080 开始备考！</div>
     </div>
   </section>
 
   <section id="pro-upgrade" class="system-box" style="margin-top:18px;border:1.5px solid var(--acc)">
     <div>
-      <h2>🚀 软考搭子 Pro · 省时间与提分确定性闭环</h2>
-      <p>免费手册帮你看懂高分套路，<b>Pro 商业完整版</b>帮你把套路真正落到<b>你自己的真实项目</b>上，并直接接入 WorkBuddy / Qoder / TRAE / ZCode 开箱即用：</p>
+      <h2>🚀 软考搭子 Pro · 省时间、开箱即用的完整备考包</h2>
+      <p>不想花几十小时自己整理真题库、打磨解析和反复折腾 AI 提示词？<b>Pro 完整发行包</b>直接交付经过真题校准的全套内容与离线工具，下载即用：</p>
       <ul class="feat-list">
-        <li>📇 三轨访谈建「唯一项目事实卡」+ 数字口径一致性校验</li>
-        <li>✍️ 机考论文四维分档 + 硬伤封顶批改 + 版本化草稿库</li>
-        <li>🪤 案例逐小问演练轨迹 + 稳拿 / 深水陷阱自动判定</li>
-        <li>🛡️ 反内卷弹性周计划（断档无痛重排 + 每周 2 张休息护盾）</li>
-        <li>🔌 21 个 MCP 工具 + 10 个深度 Skill + 原创深度解析包</li>
+        <li>📚 全量结构化真题与原创深度解析，覆盖三科高频考点</li>
+        <li>✍️ 面向个人真实项目的论文辅导与真题级审阅工作流</li>
+        <li>🎯 案例分析专项实战与薄弱点定向复盘支持</li>
+        <li>📦 适配主流 AI 宿主的离线一键包，免环境折腾</li>
+        <li>🔄 一次买断，享本考季内容与资料持续更新</li>
       </ul>
-      <div class="hero-cta">
-        <a class="btn btn-primary" style="background:var(--acc);color:#fff" href="https://github.com/Tian-Zhen-Yin/ruankao-buddy#pro" target="_blank" rel="noopener">查看 Community vs Pro 完整对比 →</a>
-      </div>
     </div>
     <div class="code-box" style="display:flex;flex-direction:column;justify-content:center;gap:10px;font-family:inherit;line-height:1.7">
       <div style="font-size:15px;font-weight:800;color:#fff">首发早鸟价 ¥39.9 <span style="font-size:12px;font-weight:500;opacity:.7;text-decoration:line-through">原价 ¥59.9</span></div>
-      <div style="font-size:13px;opacity:.9">一次买断 · 含 WorkBuddy / Qoder / TRAE / ZCode 一键交付包 · 免费享本考季持续更新</div>
+      <div style="font-size:13px;opacity:.9">一次买断 · 开箱即用离线发行包 · 享本考季持续更新</div>
       <div style="font-size:13px;padding:10px 12px;border-radius:10px;background:rgba(255,255,255,.08)">
-        <div>📕 <b>获取方式</b>：小红书搜索 <b>「软考搭子」</b> 进店拍首发早鸟包</div>
+        <div>📕 <b>获取方式</b>：小红书搜索 <b>「软考搭子」</b> 进店查看详情</div>
         <div style="margin-top:4px;opacity:.85">🎁 开源手册读者私信暗号「GitHub」可咨询内测共创官名额</div>
       </div>
     </div>
