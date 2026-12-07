@@ -1258,6 +1258,7 @@ function selectSelfGrade(idx, grade) {
   }
   updateQuizSheet();
   updateQuizHUD();
+  if (typeof syncGameHUD === "function") { state.hp = quizState.hp; updateHUD(); }
   showQuestion();
 
   if (q.id) {
@@ -1266,6 +1267,7 @@ function selectSelfGrade(idx, grade) {
         quizState.answerRecordIds = quizState.answerRecordIds || {};
         quizState.answerRecordIds[idx] = res.answerRecordId;
       }
+      if (typeof syncGameHUD === "function") syncGameHUD(quizState.hp);
     }).catch(function(e) { console.warn("self-grade submit failed", e); });
   }
 }
@@ -1304,6 +1306,7 @@ function selectAnswer(idx, letter) {
   }
   updateQuizSheet();
   updateQuizHUD();
+  if (typeof syncGameHUD === "function") { state.hp = quizState.hp; updateHUD(); }
   showQuestion();
 
   if (q.id) {
@@ -1312,6 +1315,7 @@ function selectAnswer(idx, letter) {
         quizState.answerRecordIds = quizState.answerRecordIds || {};
         quizState.answerRecordIds[idx] = res.answerRecordId;
       }
+      if (typeof syncGameHUD === "function") syncGameHUD(quizState.hp);
       if (res && res.meta && res.meta.knowledgePoint) {
         var vb = document.getElementById("variants-btn");
         if (vb) vb.textContent = "🎯 举一反三 · " + (res.meta.knowledgePoint || "") + (res.meta.variantCount > 0 ? "（" + res.meta.variantCount + " 道变式）" : "（无变式）");
@@ -3284,13 +3288,14 @@ async function loadDataStats() {
       var ds = document.getElementById("data-days");
       if (tq) tq.textContent = gs.totalQuestions || 0;
       if (ac) ac.textContent = (gs.totalQuestions > 0 ? Math.round((gs.accuracy || 0) * 100) + "%" : "未开始");
-      if (ds) ds.textContent = gs.streak || 0;
+      if (ds) ds.textContent = gs.streak ?? gs.loginStreak ?? 0;
     }
     var achEl = document.getElementById("data-achievements");
     if (achEl) {
       if (Array.isArray(ach) && ach.length > 0) {
         achEl.innerHTML = ach.map(function(a) {
-          return '<div style="display:flex;align-items:center;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--border-1)"><strong>' + escMem(a.name || a.achievementKey || "成就") + '</strong><span class="text-muted">' + escMem(a.unlockedAt || "已解锁") + '</span></div>';
+          var ts = a.unlockedAt ? String(a.unlockedAt).replace("T", " ").slice(0, 16) : "已解锁";
+          return '<div style="display:flex;align-items:center;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--border-1)"><strong>' + escMem(a.name || a.achievementKey || "成就") + '</strong><span class="text-muted">' + escMem(ts) + '</span></div>';
         }).join("");
       } else {
         achEl.innerHTML = '<div class="state-empty" style="padding:24px"><p>暂未解锁成就</p><p class="text-muted">去刷题或完成模拟考即可点亮成就徽章</p><button type="button" class="ui-btn ui-btn-sm" style="margin-top:8px" onclick="navigate(\'quiz\')">去刷题</button></div>';
@@ -5749,11 +5754,11 @@ async function renderMemoryPalace(c) {
     '<div class="stack" style="margin-top:14px">' +
     '<div class="content-card"><div class="content-card-header"><h2 class="content-card-title">宫殿平面图 · S 形巡游动线</h2>' +
       '<button type="button" id="mp-tour-btn" class="ui-btn ui-btn-primary ui-btn-sm" onclick="mpStartTour()">开始巡游</button></div>' +
-      '<div class="content-card-body" style="display:flex;gap:18px;flex-wrap:wrap">' +
-        '<div style="flex:1.35;min-width:0;overflow-x:auto"><svg id="mp-floor" viewBox="0 0 780 540" style="width:100%;min-width:520px;height:auto;display:block">' +
+      '<div class="content-card-body" style="display:flex;align-items:flex-start;gap:18px;flex-wrap:wrap">' +
+        '<div style="flex:1.35 1 480px;min-width:0;overflow-x:auto"><svg id="mp-floor" viewBox="0 0 780 540" style="width:100%;max-width:780px;height:auto;display:block">' +
           route + legend + roomSvg + waypoints +
         '</svg></div>' +
-        '<div id="mp-detail" style="flex:1;min-width:260px"></div>' +
+        '<div id="mp-detail" style="flex:1 1 300px;min-width:280px"></div>' +
       '</div></div>' +
     '<div class="content-card"><div class="content-card-header"><h2 class="content-card-title">十站站点（按巡游顺序，点任一站直达）</h2></div>' +
       '<div class="content-card-body" style="display:flex;gap:8px;flex-wrap:wrap">' + stationChips + '</div></div>' +
@@ -5786,7 +5791,7 @@ function mpSelect(id) {
       seg.setAttribute("marker-end", walked ? "url(#mp-arrow-walk)" : "url(#mp-arrow)");
     }
   }
-  var html = '<div style="border:2px solid ' + r.c + ';border-radius:12px;padding:14px 16px;background:var(--bg-card);height:100%">' +
+  var html = '<div style="border:2px solid ' + r.c + ';border-radius:12px;padding:14px 16px;background:var(--bg-card);box-sizing:border-box">' +
     '<div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:4px">' +
       '<span style="font-size:19px;font-weight:800;color:' + r.c + '">第' + (idx + 1) + '站 · ' + r.name + '</span>' +
       '<span style="padding:2px 10px;border-radius:10px;font-size:12px;color:#fff;background:' + r.c + '">' + r.tag + '</span>' +

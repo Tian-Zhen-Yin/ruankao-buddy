@@ -487,6 +487,34 @@ function editExamDate() {
   });
 }
 
+function applyGameState(gameState, overrideHp) {
+  if (!gameState) return;
+  if (typeof overrideHp === "number") {
+    state.hp = overrideHp;
+  } else if (gameState.hp != null) {
+    state.hp = gameState.hp;
+  }
+  state.maxHp = gameState.maxHp ?? 100;
+  state.exp = gameState.exp ?? 0;
+  state.maxExp = gameState.nextExp ?? gameState.maxExp ?? 100;
+  state.level = gameState.level ?? 1;
+  state.coin = gameState.gold ?? gameState.coin ?? 0;
+  state.streak = gameState.loginStreak ?? gameState.streak ?? 0;
+}
+
+async function syncGameHUD(overrideHp) {
+  if (typeof overrideHp === "number") {
+    state.hp = overrideHp;
+    updateHUD();
+  }
+  try {
+    const gameState = await apiGet("/game/state");
+    applyGameState(gameState, overrideHp);
+    updateHUD();
+    updateBottomBar();
+  } catch (_) {}
+}
+
 async function init() {
   try {
     const [domains, territories, gameState, appConfig] = await Promise.all([
@@ -500,15 +528,7 @@ async function init() {
     if (!localStorage.getItem("ruankao_buddy_exam_date") && appConfig && appConfig.examDate) {
       state.examDate = appConfig.examDate;
     }
-    if (gameState) {
-      state.hp = gameState.hp ?? 100;
-      state.maxHp = gameState.maxHp ?? 100;
-      state.exp = gameState.exp ?? 0;
-      state.maxExp = gameState.maxExp ?? 100;
-      state.level = gameState.level ?? 1;
-      state.coin = gameState.coin ?? 0;
-      state.streak = gameState.loginStreak ?? gameState.streak ?? 0;
-    }
+    applyGameState(gameState);
   } catch (e) {
     console.warn("Backend unavailable, using defaults");
   }

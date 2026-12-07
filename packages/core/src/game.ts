@@ -338,22 +338,46 @@ export class GameService {
     const achRows = this.db.prepare("SELECT achievement_key FROM achievements ORDER BY id ASC").all() as Array<{
       achievement_key: string;
     }>;
+    const ansStats = this.db
+      .prepare(
+        "SELECT COUNT(*) AS total, COALESCE(SUM(CASE WHEN is_correct = 1 THEN 1 ELSE 0 END), 0) AS correct FROM answer_records"
+      )
+      .get() as { total: number; correct: number } | undefined;
+    const totalQuestions = Number(ansStats?.total ?? 0);
+    const correctQuestions = Number(ansStats?.correct ?? 0);
+    const accuracy = totalQuestions > 0 ? correctQuestions / totalQuestions : 0;
     return {
       exp: gs.exp,
       gold: gs.gold,
+      coin: gs.gold,
       level: gs.level,
       title: gs.title,
       nextExp,
+      maxExp: nextExp,
       currentCombo: gs.current_combo,
       maxCombo: gs.max_combo,
       dailyChallengesUsed: gs.daily_challenges_used,
       dailyChallengesMax: 3,
       loginStreak: gs.login_streak,
+      streak: gs.login_streak,
+      totalQuestions,
+      correctQuestions,
+      accuracy,
       achievements: achRows.map((a) => a.achievement_key)
     };
   }
 
   getAchievements() {
+    const ACHIEVEMENT_NAMES: Record<string, string> = {
+      first_blood: "初露锋芒",
+      combo_king: "连击之王",
+      hundred_kills: "百题斩",
+      thousand_kills: "千题大师",
+      seven_day_streak: "七日坚持",
+      perfect_day: "完美一日",
+      flawless: "毫发无伤",
+      conqueror: "领域征服者"
+    };
     const rows = this.db.prepare("SELECT id, achievement_key, unlocked_at FROM achievements ORDER BY id ASC").all() as Array<{
       id: number;
       achievement_key: string;
@@ -362,6 +386,7 @@ export class GameService {
     return rows.map((r) => ({
       id: r.id,
       achievementKey: r.achievement_key,
+      name: ACHIEVEMENT_NAMES[r.achievement_key] ?? r.achievement_key,
       unlockedAt: r.unlocked_at
     }));
   }
