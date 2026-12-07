@@ -9,6 +9,7 @@
   },
   "dependencies": {
     "@ruankao-buddy/db": "workspace:*",
+    "unpdf": "^2.2.3",
     "zod": "^4.0.0"
   },
   "scripts": {

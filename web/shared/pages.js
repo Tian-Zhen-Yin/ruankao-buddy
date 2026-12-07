@@ -3344,11 +3344,23 @@ async function renderBank(c) {
           '<div style="margin-bottom:10px"><label for="bank-new-image" style="display:block;font-size:12px;color:var(--text-3);margin-bottom:4px">配图 URL (可选, 支持 https:// 或 /uploads/...)</label><input id="bank-new-image" placeholder="https://... 或 /uploads/questions/xxx.png" style="width:100%;padding:8px;border:1px solid var(--border-2);border-radius:6px"></div>' +
           '<button type="button" class="ui-btn ui-btn-primary" onclick="saveNewQuestion()">保存题目</button>' +
         '</div></div>' +
-      '<div class="content-card" id="bank-batch-form" style="display:none"><div class="content-card-header"><h2 class="content-card-title">批量导入 JSON</h2><button type="button" class="ui-btn ui-btn-sm" onclick="document.getElementById(\'bank-batch-form\').style.display=\'none\'">关闭</button></div>' +
+      '<div class="content-card" id="bank-batch-form" style="display:none"><div class="content-card-header"><h2 class="content-card-title">智能题库导入（支持 PDF 转 JSON / Markdown / JSON）</h2><button type="button" class="ui-btn ui-btn-sm" onclick="document.getElementById(\'bank-batch-form\').style.display=\'none\'">关闭</button></div>' +
         '<div class="content-card-body">' +
-          '<p class="text-muted" style="margin-bottom:10px">每行一个 JSON 对象，格式：{"domainId":1,"stem":"题目","options":["A","B","C","D"],"answer":"A","analysis":"解析"}</p>' +
-          '<textarea id="bank-batch-json" aria-label="批量导入 JSON 内容" rows="10" style="width:100%;padding:8px;border:1px solid var(--border-2);border-radius:6px;font-family:var(--font-mono);font-size:13px;resize:vertical"></textarea>' +
-          '<button type="button" class="ui-btn ui-btn-primary" style="margin-top:10px" onclick="batchImportQuestions()">开始导入</button>' +
+          '<div style="padding:12px 14px;border:1px dashed var(--border-2);border-radius:8px;background:var(--bg-surface-high);margin-bottom:12px">' +
+            '<div style="font-weight:600;font-size:13px;margin-bottom:8px">📄 上传 PDF 试卷 / Markdown / JSON 文件自动转换为标准 JSON</div>' +
+            '<div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">' +
+              '<input type="file" id="bank-file-input" accept=".pdf,.md,.txt,.json,.jsonl" style="font-size:13px;max-width:260px">' +
+              '<label style="display:inline-flex;align-items:center;gap:6px;font-size:13px;cursor:pointer"><input type="checkbox" id="bank-pdf-use-ai"> 启用 AI 辅助清洗（排版复杂/卷尾答案推荐，需已配置真实模型）</label>' +
+              '<button type="button" class="ui-btn ui-btn-sm ui-btn-primary" id="bank-convert-btn" onclick="convertUploadedBankFile()">解析为 JSON 预览</button>' +
+            '</div>' +
+            '<div id="bank-convert-status" style="margin-top:8px;font-size:12px;color:var(--text-2)"></div>' +
+          '</div>' +
+          '<p class="text-muted" style="margin-bottom:8px;font-size:12px">支持直接粘贴 <strong>JSON 数组</strong>、<strong>JSONL</strong> 或 <strong>Markdown 题库</strong>；无需手填 domainId，系统按知识域名称或题干关键词自动匹配。</p>' +
+          '<textarea id="bank-batch-json" aria-label="批量导入 JSON 内容" rows="10" placeholder=\'[{"domainName":"架构设计","stem":"题干...","options":["选项A","选项B","选项C","选项D"],"answer":"A","analysis":"解析..."}]\' style="width:100%;padding:8px;border:1px solid var(--border-2);border-radius:6px;font-family:var(--font-mono);font-size:13px;resize:vertical"></textarea>' +
+          '<div style="margin-top:10px;display:flex;gap:10px;flex-wrap:wrap">' +
+            '<button type="button" class="ui-btn ui-btn-primary" onclick="batchImportQuestions()">确认导入题库</button>' +
+            '<button type="button" class="ui-btn" onclick="downloadBatchJson()">下载 JSON 文件</button>' +
+          '</div>' +
           '<div id="bank-batch-result" style="margin-top:10px"></div>' +
         '</div></div>' +
       '<div class="content-card"><div class="content-card-header"><h2 class="content-card-title">题目列表 <span id="bank-count" class="text-muted"></span></h2></div>' +
@@ -3448,32 +3460,95 @@ async function saveNewQuestion() {
   } catch(e) { showToast("添加失败: " + e.message, "error"); }
 }
 
-async function batchImportQuestions() {
-  var jsonText = document.getElementById("bank-batch-json").value.trim();
-  if (!jsonText) { showToast("请输入 JSON 数据", "error"); return; }
-
-  var lines = jsonText.split("\n").filter(function(l) { return l.trim(); });
-  var success = 0, fail = 0;
-  for (var i = 0; i < lines.length; i++) {
-    try {
-      var q = JSON.parse(lines[i]);
-      var optionsJson = JSON.stringify(q.options || ["A","B","C","D"]);
-      await apiPost("/questions", {
-        domainId: q.domainId,
-        stem: q.stem,
-        optionsJson: optionsJson,
-        answer: q.answer,
-        source: q.source || "MANUAL",
-        subject: q.subject || "综合知识",
-        analysis: q.analysis || ""
-      });
-      success++;
-    } catch(e) { fail++; }
+async function convertUploadedBankFile() {
+  var fileInput = document.getElementById("bank-file-input");
+  var statusEl = document.getElementById("bank-convert-status");
+  var btn = document.getElementById("bank-convert-btn");
+  var textarea = document.getElementById("bank-batch-json");
+  if (!fileInput || !fileInput.files || !fileInput.files[0]) {
+    showToast("请先选择一个 PDF / Markdown / JSON 文件", "error");
+    return;
   }
-  document.getElementById("bank-batch-result").innerHTML = '<div style="padding:10px;background:var(--success-1);border-radius:8px;color:var(--success-6)">导入完成：成功 ' + success + ' 题，失败 ' + fail + ' 题</div>';
-  document.getElementById("bank-batch-json").value = "";
-  loadBankQuestions();
-  loadTerritories();
+  var file = fileInput.files[0];
+  var lower = (file.name || "").toLowerCase();
+  if (lower.endsWith(".pdf")) {
+    var useAi = !!(document.getElementById("bank-pdf-use-ai") && document.getElementById("bank-pdf-use-ai").checked);
+    if (btn) { btn.disabled = true; btn.textContent = useAi ? "AI 解析中..." : "解析中..."; }
+    if (statusEl) statusEl.innerHTML = '<span class="text-muted">正在提取 PDF 文本并结构化，请稍候...</span>';
+    try {
+      var fd = new FormData();
+      fd.append("file", file);
+      fd.append("useAi", useAi ? "true" : "false");
+      var res = await fetch(API + "/questions/convert/pdf", { method: "POST", body: fd });
+      var payload = await res.json();
+      if (!res.ok) throw new Error(payload.message || "PDF 解析失败");
+      var data = payload.data || {};
+      var questions = data.questions || [];
+      if (textarea) textarea.value = JSON.stringify(questions, null, 2);
+      var warnHtml = (data.warnings && data.warnings.length)
+        ? '<div style="margin-top:4px;color:var(--warning-6,#d97706)">⚠️ ' + data.warnings.map(escMem).join("<br>⚠️ ") + "</div>"
+        : "";
+      if (statusEl) {
+        statusEl.innerHTML =
+          '<div style="color:var(--success-6,#16a34a)">✅ 解析完成（' +
+          (data.mode === "ai" ? "AI 辅助清洗" : "本地规则解析") +
+          "，共 " + (data.totalPages || 0) + " 页，识别 " + questions.length +
+          " 题）。可在下方检查/修改 JSON 后点击「确认导入题库」或「下载 JSON 文件」。</div>" + warnHtml;
+      }
+    } catch (e) {
+      if (statusEl) statusEl.innerHTML = '<span style="color:var(--danger-6,#dc2626)">❌ ' + escMem(e.message || String(e)) + "</span>";
+    } finally {
+      if (btn) { btn.disabled = false; btn.textContent = "解析为 JSON 预览"; }
+    }
+    return;
+  }
+  try {
+    var text = await file.text();
+    if (textarea) textarea.value = text;
+    if (statusEl) statusEl.innerHTML = '<span style="color:var(--success-6,#16a34a)">✅ 已载入文件「' + escMem(file.name) + '」，点击「确认导入题库」即可自动识别并入库。</span>';
+  } catch (e) {
+    if (statusEl) statusEl.innerHTML = '<span style="color:var(--danger-6,#dc2626)">❌ 读取文件失败：' + escMem(e.message || String(e)) + "</span>";
+  }
+}
+
+function downloadBatchJson() {
+  var text = (document.getElementById("bank-batch-json")?.value || "").trim();
+  if (!text) { showToast("当前没有可下载的 JSON 内容", "error"); return; }
+  var blob = new Blob([text], { type: "application/json;charset=utf-8" });
+  var url = URL.createObjectURL(blob);
+  var a = document.createElement("a");
+  a.href = url;
+  a.download = "ruankao-questions.json";
+  a.click();
+  setTimeout(function() { URL.revokeObjectURL(url); }, 1000);
+}
+
+async function batchImportQuestions() {
+  var rawText = document.getElementById("bank-batch-json").value.trim();
+  var resultEl = document.getElementById("bank-batch-result");
+  if (!rawText) { showToast("请先上传转换或粘贴题库内容", "error"); return; }
+  try {
+    var res = await apiPost("/questions/import/batch", { text: rawText });
+    var d = (res && res.data) || res || {};
+    var errHtml = (d.errors && d.errors.length)
+      ? '<div style="margin-top:6px;font-size:12px;color:var(--warning-6,#d97706)">' + d.errors.slice(0, 5).map(escMem).join("<br>") + (d.errors.length > 5 ? "<br>...等共 " + d.errors.length + " 条提示" : "") + "</div>"
+      : "";
+    if (resultEl) {
+      resultEl.innerHTML =
+        '<div style="padding:10px;background:var(--success-1,#dcfce7);border-radius:8px;color:var(--success-6,#16a34a)">' +
+          '导入完成：共解析 ' + (d.totalParsed || 0) + ' 题 · 新增 ' + (d.imported || 0) + ' 题 · 跳过重复 ' + (d.skippedDuplicates || 0) + ' 题' +
+        '</div>' + errHtml;
+    }
+    if ((d.imported || 0) > 0) {
+      document.getElementById("bank-batch-json").value = "";
+      loadBankQuestions();
+      loadTerritories();
+    }
+  } catch (e) {
+    if (resultEl) {
+      resultEl.innerHTML = '<div style="padding:10px;background:var(--danger-1,#fee2e2);border-radius:8px;color:var(--danger-6,#dc2626)">导入失败：' + escMem(e.message || String(e)) + "</div>";
+    }
+  }
 }
 
 async function deleteQuestion(id) {

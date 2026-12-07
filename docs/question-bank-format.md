@@ -82,9 +82,23 @@ D. 结合团队组织结构（康威定律）保持服务自治
    python3 scripts/parse_markdown_questions.py examples/sample-bank /tmp/check.json
    ```
 
-> 注：PDF 导入在当前 TypeScript 版本暂未支持，请先把 PDF 题库整理为上述 Markdown 格式。
+### 方式 B：PDF 试卷一键转 JSON（Web 界面 & CLI）
 
-### 方式 B：贡献原创题库给社区
+支持直接将**文字版 PDF 试卷**转换为标准题库 JSON（零 Python 依赖，本地规则解析兜底 + 可选 AI 辅助清洗）：
+
+1. **Web 界面（推荐）**：进入 `设置 → 题库管理 → 批量导入`，上传 `.pdf` 文件（可选勾选「启用 AI 辅助清洗」），点击「解析为 JSON 预览」即可检查/修改生成的 JSON、下载备份或一键入库。
+2. **命令行转换**：
+   ```bash
+   # 纯本地规则解析并输出为标准 JSON 文件
+   node packages/cli/dist/cli.js pdf-to-json /你的/真题.pdf --out ./questions.json
+
+   # 启用已配置的真实大模型（DeepSeek / 智谱 / Ollama）辅助清洗复杂排版 PDF
+   node packages/cli/dist/cli.js pdf-to-json /你的/真题.pdf --ai --out ./questions.json
+   ```
+
+> 注：图片扫描版 PDF 无法直接提取文字，请先使用 OCR 工具转为文字版 PDF 后再转换。
+
+### 方式 C：贡献原创题库给社区
 
 如果你整理了原创高质量考点题、踩坑解析或论文提纲，欢迎提 PR！请遵循以下原则：
 1. **原创/合规优先**：仅提交原创整理、教材公开概念题或经脱敏重构的经典考点，**严禁上传受版权保护的培训机构原卷或付费资料原文**。

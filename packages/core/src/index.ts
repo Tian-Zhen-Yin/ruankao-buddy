@@ -49,6 +49,17 @@ import {
   type ImportResultDTO,
   type ParsedMarkdownQuestion
 } from "./importer.js";
+import {
+  VALID_DOMAIN_NAMES,
+  classifyQuestionDomain,
+  convertPdfBufferToQuestions,
+  extractPdfText,
+  importStructuredQuestionsToDb,
+  parseBatchImportText,
+  parseQuestionsFromText,
+  type PdfConvertResult,
+  type PdfParsedQuestion
+} from "./pdf-importer.js";
 import { KpService, type KnowledgeSearchHit } from "./kp.js";
 import { MemoryService, computeSm2Review, type MemoryCardView, type Sm2State } from "./memory.js";
 import { ProgressService, type ProgressSummary } from "./progress.js";
@@ -353,5 +364,17 @@ export function createRuankaoBuddyCore(ruankaoBuddyDb: RuankaoBuddyDb, options: 
     checkEssayCharLimits
   };
 }
+
+export {
+  VALID_DOMAIN_NAMES,
+  classifyQuestionDomain,
+  convertPdfBufferToQuestions,
+  extractPdfText,
+  importStructuredQuestionsToDb,
+  parseBatchImportText,
+  parseQuestionsFromText,
+  type PdfConvertResult,
+  type PdfParsedQuestion
+};
 
 export type RuankaoBuddyCore = ReturnType<typeof createRuankaoBuddyCore>;

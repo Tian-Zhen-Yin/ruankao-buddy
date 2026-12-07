@@ -1,4 +1,7 @@
 #!/usr/bin/env node
+import fs from "node:fs";
+import path from "node:path";
+import { convertPdfBufferToQuestions } from "@ruankao-buddy/core";
 import { createRuankaoBuddyDb, ensureRuankaoBuddyDirs, resolveRuankaoBuddyPaths } from "@ruankao-buddy/db";
 import { createEditionCore, redirectConsoleToStderr } from "./edition.js";
 import {
@@ -30,6 +33,8 @@ function printHelp(): void {
       `  serve [--port <端口>]                 启动本地 HTTP 服务与 Web 冒险者大厅（默认 18080）\n` +
       `  doctor                               环境与数据库自检（Node 版本、题库数量、MCP 工具数）\n` +
       `  import <json|md目录> [--dry-run]      导入进度备份 JSON 或 Markdown 个人题库\n` +
+      `  pdf-to-json <file.pdf> [--out <out.json>] [--ai]\n` +
+      `                                       将文字版 PDF 试卷转换为标准题库 JSON（可选 --ai 辅助清洗）\n` +
       `  print-config [--host <宿主>] [--http] [--port <端口>] [--npx]\n` +
       `                                       输出宿主 MCP 配置（宿主: qoder | trae | zcode | workbuddy）\n` +
       `  init-workspace [目录]                初始化带 mcp.json 与 Skill 的专属备考工作区\n` +
@@ -101,6 +106,60 @@ async function main() {
     const dryRun = rawArgs.includes("--dry-run");
     const res = runImportCommand(target, { dryRun });
     process.stdout.write(JSON.stringify(res, null, 2) + "\n");
+    return;
+  }
+
+  if (cmd === "pdf-to-json") {
+    const pdfPath = rawArgs.find((a, idx) => idx > 0 && !a.startsWith("--"));
+    if (!pdfPath) {
+      process.stderr.write("用法: ruankao-buddy pdf-to-json <file.pdf> [--out <output.json>] [--ai]\n");
+      process.exit(1);
+    }
+    const outPath = parseFlagValue(rawArgs, "--out");
+    const useAi = rawArgs.includes("--ai");
+    const buf = fs.readFileSync(pdfPath);
+    let llm;
+    let db;
+    if (useAi) {
+      const paths = resolveRuankaoBuddyPaths();
+      ensureRuankaoBuddyDirs(paths);
+      db = createRuankaoBuddyDb();
+      const core = createEditionCore(db, { notesDir: paths.notesDir });
+      llm = core.llm;
+    }
+    try {
+      const result = await convertPdfBufferToQuestions(buf, {
+        filename: path.basename(pdfPath),
+        useAi,
+        llm,
+        db: db?.sqlite
+      });
+      const jsonOutput = JSON.stringify(result.questions, null, 2) + "\n";
+      if (outPath) {
+        fs.mkdirSync(path.dirname(path.resolve(outPath)), { recursive: true });
+        fs.writeFileSync(outPath, jsonOutput, "utf8");
+        process.stdout.write(
+          JSON.stringify(
+            {
+              output: path.resolve(outPath),
+              mode: result.mode,
+              totalPages: result.totalPages,
+              count: result.questions.length,
+              warnings: result.warnings
+            },
+            null,
+            2
+          ) + "\n"
+        );
+      } else {
+        if (result.warnings.length > 0) {
+          process.stderr.write(result.warnings.map((w) => `[warn] ${w}`).join("\n") + "\n");
+        }
+        process.stdout.write(jsonOutput);
+      }
+    } finally {
+      db?.close();
+    }
     return;
   }
 

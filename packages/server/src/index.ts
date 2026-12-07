@@ -13,7 +13,11 @@ import {
   HttpStatusError,
   LlmUnavailableError,
   RUANKAO_BUDDY_SERVER_VERSION,
+  convertPdfBufferToQuestions,
   formatLocalDateTime,
+  importStructuredQuestionsToDb,
+  parseBatchImportText,
+  type PdfParsedQuestion,
   type RuankaoBuddyCore
 } from "@ruankao-buddy/core";
 import { Hono } from "hono";
@@ -360,12 +364,72 @@ export function createRuankaoBuddyApp(core: RuankaoBuddyCore, options: CreateSer
     const body = (await c.req.json()) as { path: string };
     return c.json({ code: 200, data: core.questions.importMarkdown(body.path), message: "import complete" });
   });
-  app.post("/api/questions/import/pdf", (c) =>
-    c.json(
-      { code: "400 BAD_REQUEST", message: "本地插件模式暂不支持 PDF 导入，请转换或使用 Markdown 题库导入" },
-      400
-    )
-  );
+  app.post("/api/questions/convert/pdf", async (c) => {
+    const formData = await c.req.formData();
+    const file = formData.get("file");
+    if (!(file instanceof File)) {
+      return c.json({ code: "400 BAD_REQUEST", message: "请上传 PDF 文件（字段名 file）" }, 400);
+    }
+    const useAi = String(formData.get("useAi") ?? "").toLowerCase() === "true";
+    const buf = Buffer.from(await file.arrayBuffer());
+    const result = await convertPdfBufferToQuestions(buf, {
+      filename: file.name || "upload.pdf",
+      useAi,
+      llm: core.llm,
+      db: core.db.sqlite
+    });
+    return c.json({
+      code: 200,
+      data: {
+        ...result,
+        count: result.questions.length
+      },
+      message: "convert complete"
+    });
+  });
+  app.post("/api/questions/import/pdf", async (c) => {
+    const formData = await c.req.formData();
+    const file = formData.get("file");
+    if (!(file instanceof File)) {
+      return c.json({ code: "400 BAD_REQUEST", message: "请上传 PDF 文件（字段名 file）" }, 400);
+    }
+    const useAi = String(formData.get("useAi") ?? "").toLowerCase() === "true";
+    const dryRun = String(formData.get("dryRun") ?? "").toLowerCase() === "true";
+    const buf = Buffer.from(await file.arrayBuffer());
+    const converted = await convertPdfBufferToQuestions(buf, {
+      filename: file.name || "upload.pdf",
+      useAi,
+      llm: core.llm,
+      db: core.db.sqlite
+    });
+    const imported = importStructuredQuestionsToDb(core.db.sqlite, converted.questions, dryRun);
+    return c.json({
+      code: 200,
+      data: {
+        ...imported,
+        mode: converted.mode,
+        totalPages: converted.totalPages,
+        warnings: converted.warnings
+      },
+      message: "import complete"
+    });
+  });
+  app.post("/api/questions/import/batch", async (c) => {
+    const body = (await c.req.json()) as {
+      questions?: PdfParsedQuestion[];
+      text?: string;
+      filename?: string;
+      dryRun?: boolean;
+    };
+    const items = Array.isArray(body.questions)
+      ? body.questions
+      : parseBatchImportText(body.text ?? "", body.filename ?? "batch-import.txt");
+    if (items.length === 0) {
+      return c.json({ code: "400 BAD_REQUEST", message: "未解析出有效题目，请检查 JSON / JSONL / Markdown 格式" }, 400);
+    }
+    const res = importStructuredQuestionsToDb(core.db.sqlite, items, Boolean(body.dryRun));
+    return c.json({ code: 200, data: res, message: "batch import complete" });
+  });
   app.post("/api/questions/:id/flag", async (c) => {
     const id = Number(c.req.param("id"));
     const body = (await c.req.json()) as { type?: string; note?: string };
