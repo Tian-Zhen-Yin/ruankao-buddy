@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#1e3a8a">
 <title>软考搭子（ruankao-buddy）· 软考系统架构设计师开源备考手册</title>
-<meta name="description" content="一次通关软考系统架构设计师的实战开源备考手册：机考硬限裁剪范文、论文六段式骨架、案例分析 34 卡、Redis 专项精练、知识脑图与考前一小时清单。">
+<meta name="description" content="一次通关软考系统架构设计师的实战开源备考手册：机考硬限裁剪范文、论文六段式骨架、案例 8 大核心母题推演、Redis 专项精练、知识脑图、报名与机考操作指南。">
 <style>
 :root{
   --bg:#f8fafc;--card:#ffffff;--tx:#0f172a;--tx2:#475569;--tx3:#64748b;
@@ -118,7 +118,7 @@ footer a{color:var(--acc);font-weight:600}
       <span class="hero-badge">🆓 Apache-2.0 开源免费</span>
     </div>
     <h1>软考系统架构设计师 · 开源实战备考手册</h1>
-    <p>把备考期间亲自打磨并验证有效的 <b>机考硬限论文范文（摘要 ≤300 / 正文 ≤2500）</b>、<b>六段式骨架</b>、<b>案例高频 34 卡</b>、<b>Redis 专项精练</b>、<b>知识脑图</b> 与 <b>考前一小时清单</b> 全部整理为离线友好的网页手册，打开即背、零门槛使用。</p>
+    <p>把备考期间亲自打磨并验证有效的 <b>机考硬限论文范文（摘要 ≤300 / 正文 ≤2500）</b>、<b>六段式骨架</b>、<b>案例 8 大核心母题推演</b>、<b>Redis 专项精练（含挖空默画图）</b>、<b>知识脑图</b> 与 <b>报名/机考操作指南</b> 全部整理为离线友好的网页手册，打开即练、零门槛使用。</p>
     <div class="hero-cta">
       <a class="btn btn-primary" href="sprint.html">🔥 直达论文冲刺总集</a>
       <a class="btn btn-ghost" href="final-hour.html">⚡ 考前一小时极速清单</a>
@@ -129,9 +129,9 @@ footer a{color:var(--acc);font-weight:600}
 
 <div class="stats-bar">
   <div class="stats-grid">
-    <div class="stat-card"><div class="stat-num">11 页</div><div class="stat-label">三科全覆盖离线交互手册</div></div>
+    <div class="stat-card"><div class="stat-num">12 页</div><div class="stat-label">三科+考务全覆盖离线手册</div></div>
     <div class="stat-card"><div class="stat-num">8 篇</div><div class="stat-label">机考硬限裁剪终稿范文</div></div>
-    <div class="stat-card"><div class="stat-num">34 卡</div><div class="stat-label">案例分析高频题型背诵卡</div></div>
+    <div class="stat-card"><div class="stat-num">8 母题</div><div class="stat-label">案例场景推演与举一反三</div></div>
     <div class="stat-card"><div class="stat-num">1 分钟</div><div class="stat-label">本地零依赖运行全栈系统</div></div>
   </div>
 </div>
@@ -178,14 +178,14 @@ footer a{color:var(--acc);font-weight:600}
     </div>
     <div class="cards">
       <a class="card" href="case-drills.html">
-        <div class="card-top"><span class="card-title">案例分析高频专题 · 34 卡</span><span class="tag t1">高分提分</span></div>
-        <p class="card-desc">围绕质量属性效用树、架构权衡、数据库与缓存、微服务治理提炼的 34 张问答背诵卡。</p>
-        <div class="card-foot"><span>带本地进度记录</span><span>进入 →</span></div>
+        <div class="card-top"><span class="card-title">案例分析 8 大核心母题推演</span><span class="tag t1">场景+举一反三</span></div>
+        <p class="card-desc">自带完整业务约束与拓扑上下文，按「审题 → 破题框架 → 踩分作答 → 条件反转变式」四步深挖，拒绝死背答案。</p>
+        <div class="card-foot"><span>含 AI 追问演练指令</span><span>进入 →</span></div>
       </a>
       <a class="card" href="redis-drill.html">
         <div class="card-top"><span class="card-title">Redis 缓存高频专题精练</span><span class="tag t2">每年必考</span></div>
-        <p class="card-desc">系统梳理缓存击穿（互斥锁 vs 逻辑过期）、穿透、雪崩、主从同步与持久化等案例常考套路。</p>
-        <div class="card-foot"><span>对比表 + 答题模板</span><span>进入 →</span></div>
+        <p class="card-desc">系统梳理缓存击穿（互斥锁 vs 逻辑过期）、穿透、雪崩、主从同步与持久化，内置 6 张 Mermaid 挖空默画图与深度解析。</p>
+        <div class="card-foot"><span>挖空默画 + 深度解析</span><span>进入 →</span></div>
       </a>
       <a class="card" href="case-mindmap.html">
         <div class="card-top"><span class="card-title">案例分析考点目录脑图</span><span class="tag t3">全景检索</span></div>
@@ -215,6 +215,11 @@ footer a{color:var(--acc);font-weight:600}
         <div class="card-top"><span class="card-title">考前一小时极速检查单</span><span class="tag t4">可打印</span></div>
         <p class="card-desc">汇总最高频易混淆概念、计算公式、Redis 对账要点与机考时间分配，考前 60 分钟必看。</p>
         <div class="card-foot"><span>支持打印 / 勾选</span><span>进入 →</span></div>
+      </a>
+      <a class="card" href="exam-guide.html">
+        <div class="card-top"><span class="card-title">报名入口与机考操作指南</span><span class="tag t3">考务+机考</span></div>
+        <p class="card-desc">软考办官方报名/查分/证书入口、连考时间分配、机考画图避坑，附带论文 300/2500 硬限实时字符预检器。</p>
+        <div class="card-foot"><span>考前必看</span><span>进入 →</span></div>
       </a>
     </div>
   </section>

@@ -406,6 +406,8 @@ const NAV_PARENT_MAP = {
   "simulation": "simulation",
   "mcq-insight": "mcq-insight",
   "case-study": "case-study",
+  "case-mindmap": "case-study",
+  "case-drills": "case-study",
   "essay-insight": "essay-insight",
   "memory-palace": "essay-insight",
   "essay-library": "essay-insight",

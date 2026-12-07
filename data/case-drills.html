@@ -3,296 +3,521 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>背诵·案例分析高频专题（34 问精选）</title>
+<title>案例分析 8 大核心母题 · 场景推演与举一反三（软考系统架构设计师）</title>
 <style>
-:root{--bg:#f5f6f8;--card:#fff;--ink:#222;--sub:#777;--line:#e3e5e9;--acc:#dc2626;--ok:#16a34a;--p1:#dc2626;--p2:#d97706;--p3:#2563eb}
-html.dark{--bg:#111418;--card:#1b1f24;--ink:#d8dce1;--sub:#8a919a;--line:#2a2f36;--acc:#f87171;--ok:#34d399;--p1:#f87171;--p2:#fbbf24;--p3:#60a5fa}
+:root{--bg:#f5f6f8;--card:#fff;--soft:#f8fafc;--ink:#1e293b;--sub:#64748b;--line:#e2e8f0;--acc:#2563eb;--red:#dc2626;--ok:#16a34a;--amber:#d97706;--purple:#7c3aed}
+html.dark{--bg:#0f131a;--card:#171c26;--soft:#11161f;--ink:#e2e8f0;--sub:#94a3b8;--line:#263042;--acc:#60a5fa;--red:#f87171;--ok:#34d399;--amber:#fbbf24;--purple:#a78bfa}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.75 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif;padding-bottom:44px}
-header{position:sticky;top:0;z-index:9;background:var(--card);border-bottom:1px solid var(--line);padding:8px 12px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif;padding-bottom:54px}
+header{position:sticky;top:0;z-index:10;background:var(--card);border-bottom:1px solid var(--line);padding:8px 12px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 header b{font-size:1.02em}
 .cd{font-size:.82em;color:var(--sub)}
-.hbtn{background:var(--bg);border:1px solid var(--line);color:var(--ink);border-radius:8px;padding:3px 9px;font-size:.85em;text-decoration:none;cursor:pointer}
+.hbtn{background:var(--bg);border:1px solid var(--line);color:var(--ink);border-radius:8px;padding:3px 9px;font-size:.84em;text-decoration:none;cursor:pointer;white-space:nowrap}
 .hbtn:hover{border-color:var(--acc);color:var(--acc)}
 .hbtn.on{background:var(--acc);border-color:var(--acc);color:#fff}
-#search{background:var(--bg);border:1px solid var(--line);color:var(--ink);border-radius:8px;padding:4px 9px;font-size:.9em;width:150px}
+#search{background:var(--bg);border:1px solid var(--line);color:var(--ink);border-radius:8px;padding:4px 9px;font-size:.88em;width:165px}
 #hitinfo{font-size:.8em;color:var(--sub)}
-nav{display:flex;gap:6px;padding:10px 12px 0;flex-wrap:wrap}
-nav button{padding:7px 10px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px 10px 0 0;font-size:.9em;cursor:pointer;white-space:nowrap}
-nav button.on{border-bottom:2px solid var(--acc);color:var(--acc);font-weight:700}
-main{padding:0 12px}
+.toolbar{max-width:960px;margin:10px auto 0;padding:0 12px;display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+main{max-width:960px;margin:0 auto;padding:0 12px}
 .bar{height:8px;background:var(--line);border-radius:6px;margin:12px 0 4px;overflow:hidden}
 .bar i{display:block;height:100%;background:var(--ok);width:0;transition:width .3s}
-.pt{font-size:.85em;color:var(--sub);display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
-.warn{background:color-mix(in srgb,#f59e0b 12%,transparent);border:1px solid #f59e0b;border-radius:10px;padding:8px 12px;font-size:.88em;margin:10px 0}
-h2{font-size:1.05em;margin:20px 0 6px;color:var(--acc)}
-h2 .hn{font-weight:400;font-size:.8em;color:var(--sub);margin-left:6px}
-h2 .cnt{font-weight:400;font-size:.78em;color:var(--sub);margin-left:4px}
-.card{background:var(--card);border:1px solid var(--line);border-left-width:4px;border-radius:12px;padding:12px 14px;margin:10px 0}
+.pt{font-size:.84em;color:var(--sub);display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.guide-box{background:color-mix(in srgb,var(--acc) 7%,transparent);border:1px solid color-mix(in srgb,var(--acc) 35%,transparent);border-radius:12px;padding:10px 14px;font-size:.88em;margin:10px 0 14px}
+.card{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:14px;padding:16px 18px;margin:14px 0;box-shadow:0 2px 8px rgba(15,23,42,.04)}
+.card.pr1{border-left-color:var(--red)}.card.pr2{border-left-color:var(--amber)}.card.pr3{border-left-color:var(--acc)}
 .card.done{border-color:var(--ok);border-left-color:var(--ok)}
-.card.pr1{border-left-color:var(--p1)}.card.pr2{border-left-color:var(--p2)}.card.pr3{border-left-color:var(--p3)}
-.card h3{margin:0;font-size:1em;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.card h3 .n{font-weight:400;font-size:.8em;color:var(--sub)}
-.pp{font-size:.7em;border-radius:5px;padding:0 6px;font-weight:700;white-space:nowrap}
-.pr1 .pp{background:#fee2e2;color:#b91c1c}.pr2 .pp{background:#fef3c7;color:#b45309}.pr3 .pp{background:#dbeafe;color:#1d4ed8}
-html.dark .pr1 .pp{background:#450a0a;color:#fca5a5}html.dark .pr2 .pp{background:#451a03;color:#fcd34d}html.dark .pr3 .pp{background:#172554;color:#93c5fd}
-.cue{font-size:.92em;color:var(--sub);margin:6px 0 0;white-space:pre-line}
-.txt{border-top:1px dashed var(--line);margin-top:8px;padding-top:8px;display:none}
-.txt.show{display:block}
-.txt ul{margin:4px 0;padding-left:20px}
-.txt li{margin:2px 0}
-.txt b{color:var(--acc)}
-html.dark .txt b{color:var(--acc)}
+.chead{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.chead h2{margin:0;font-size:1.08em;color:var(--ink)}
+.badge{font-size:.72em;border-radius:6px;padding:1px 7px;font-weight:700;white-space:nowrap}
+.b-pr1{background:#fee2e2;color:#b91c1c}.b-pr2{background:#fef3c7;color:#b45309}.b-pr3{background:#dbeafe;color:#1d4ed8}
+html.dark .b-pr1{background:#450a0a;color:#fca5a5}html.dark .b-pr2{background:#451a03;color:#fcd34d}html.dark .b-pr3{background:#172554;color:#93c5fd}
+.meta{margin-left:auto;font-size:.78em;color:var(--sub)}
+.scene{background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:8px 0;font-size:.93em}
+.scene-label{font-size:.78em;font-weight:800;color:var(--acc);letter-spacing:.3px;margin-bottom:4px;text-transform:uppercase}
+.topo{font-family:Consolas,Menlo,monospace;background:var(--card);border:1px dashed var(--line);border-radius:8px;padding:8px 10px;font-size:.82em;overflow-x:auto;line-height:1.55;margin:8px 0;white-space:pre}
+.qs{margin:8px 0 0;padding-left:20px;font-size:.92em}
+.qs li{margin:4px 0}
+.stage-btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.sbtn{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;padding:5px 12px;font-size:.84em;font-weight:600;cursor:pointer;transition:.15s}
+.sbtn:hover{border-color:var(--acc);color:var(--acc)}
+.sbtn.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.sbtn.ok{border-color:var(--ok);color:var(--ok)}
+.sbtn.ok.on{background:var(--ok);color:#fff}
+.panel{display:none;margin-top:10px;padding:12px 14px;border-radius:10px;border:1px solid var(--line);background:var(--soft);font-size:.91em}
+.panel.show{display:block}
+.panel.p-frame{border-left:3px solid var(--amber)}
+.panel.p-ans{border-left:3px solid var(--ok)}
+.panel.p-twist{border-left:3px solid var(--purple)}
+.ptitle{font-weight:800;font-size:.88em;margin-bottom:6px;display:flex;align-items:center;gap:6px}
+.p-frame .ptitle{color:var(--amber)}.p-ans .ptitle{color:var(--ok)}.p-twist .ptitle{color:var(--purple)}
+.panel ul,.panel ol{margin:4px 0;padding-left:20px}
+.panel li{margin:4px 0}
+.panel b{color:var(--ink)}
+.twist-item{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:9px 11px;margin:7px 0}
+.twist-q{font-weight:700;color:var(--purple);margin-bottom:4px}
 table{border-collapse:collapse;width:100%;font-size:.86em;margin:6px 0}
 td,th{border:1px solid var(--line);padding:5px 8px;text-align:left;vertical-align:top}
-th{background:var(--bg)}
-.btns{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
-.btns button{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;padding:4px 12px;font-size:.85em;cursor:pointer}
-.btns button.on{border-color:var(--acc);color:var(--acc);font-weight:700}
-.btns button.dk{border-color:var(--ok);color:var(--ok)}
-.src{font-size:.75em;color:var(--sub)}
-code,pre{font-family:Consolas,Menlo,monospace}
-pre{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:.8em;overflow-x:auto;line-height:1.5}
+th{background:var(--card)}
+.pro-hook{margin-top:12px;padding:10px 12px;border-radius:10px;background:color-mix(in srgb,var(--purple) 7%,transparent);border:1px dashed color-mix(in srgb,var(--purple) 40%,transparent);display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:.84em}
+.pro-hook .ph-tx{flex:1;min-width:220px;color:var(--ink)}
+.pro-hook .ph-tx small{display:block;color:var(--sub);margin-top:2px}
+.pro-hook .ph-acts{display:flex;gap:6px;flex-wrap:wrap}
+.pbtn{border:1px solid var(--purple);background:var(--card);color:var(--purple);border-radius:8px;padding:4px 10px;font-size:.82em;font-weight:700;cursor:pointer;text-decoration:none;white-space:nowrap}
+.pbtn.fill{background:var(--purple);color:#fff}
+.bottom-banner{margin-top:20px;padding:16px 18px;border-radius:14px;background:linear-gradient(135deg,rgba(37,99,235,.09),rgba(124,58,237,.1));border:1px solid color-mix(in srgb,var(--acc) 35%,transparent);display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.toast{position:fixed;bottom:52px;left:50%;transform:translateX(-50%);background:#0f172a;color:#fff;padding:8px 16px;border-radius:999px;font-size:.85em;font-weight:700;opacity:0;pointer-events:none;transition:.2s;z-index:20}
+.toast.show{opacity:1}
 #empty{display:none;text-align:center;color:var(--sub);padding:30px 0}
-footer{position:fixed;bottom:0;left:0;right:0;background:var(--card);border-top:1px solid var(--line);font-size:.72em;color:var(--sub);padding:5px 12px;text-align:center}
+footer{position:fixed;bottom:0;left:0;right:0;background:var(--card);border-top:1px solid var(--line);font-size:.72em;color:var(--sub);padding:6px 12px;text-align:center}
 </style>
 </head>
 <body>
 <header>
-  <b>🎯 案例高频专题·背诵卡</b><span class="cd">34 张核心背诵卡 · 覆盖质量属性/Redis/微服务/架构演进</span>
-  <span id="cdays" class="cd" style="font-weight:700;color:var(--acc)"></span>
-  <input id="search" type="search" placeholder="搜卡…（/ 聚焦）">
+  <b>🧩 案例分析 · 8 大核心母题推演</b>
+  <span class="cd">完整场景上下文 · 破题框架 · 举一反三变式</span>
+  <span id="cdays" class="cd" style="font-weight:700;color:var(--red)"></span>
+  <input id="search" type="search" placeholder="搜场景/技术/权衡…（/）">
   <span id="hitinfo"></span>
   <span style="margin-left:auto;display:flex;gap:6px;flex-wrap:wrap">
-    <a class="hbtn" href="case-mindmap.html">目录脑图</a>
-    <a class="hbtn" href="core-knowledge.html">核心考点卡</a>
+    <a class="hbtn" href="index.html">← 首页</a>
+    <a class="hbtn" href="redis-drill.html">Redis 专练</a>
+    <a class="hbtn" href="exam-guide.html">机考指南</a>
     <button class="hbtn" onclick="fsz(-1)">A−</button><button class="hbtn" onclick="fsz(1)">A＋</button><button class="hbtn" onclick="th()">◐ 夜间</button>
   </span>
 </header>
-<div id="filters" style="display:flex;gap:6px;padding:8px 12px 0;flex-wrap:wrap;align-items:center">
-  <button class="hbtn on" data-f="all">全部</button>
-  <button class="hbtn" data-f="pr1">必背</button>
-  <button class="hbtn" data-f="pr2">重点</button>
-  <button class="hbtn" data-f="pr3">次重点</button>
-  <button class="hbtn" data-f="todo">未背</button>
-  <button class="hbtn" data-f="done">已背</button>
+
+<div class="toolbar" id="filters">
+  <button class="hbtn on" data-f="all">全部 8 母题</button>
+  <button class="hbtn" data-f="pr1">🔥 必考主战场</button>
+  <button class="hbtn" data-f="pr2">⚡ 高频选做</button>
+  <button class="hbtn" data-f="pr3">🛡 备选防身</button>
+  <button class="hbtn" data-f="todo">未通关</button>
+  <button class="hbtn" data-f="done">已通关</button>
   <button class="hbtn" onclick="resetDone()">重置进度</button>
 </div>
-<nav id="tabs"></nav>
+
 <main>
   <div class="bar"><i id="pfill"></i></div>
-  <div class="pt"><span id="ptext">已背 0/34</span><span class="src">来源：F:\百度网盘\202610系统架构设计师考前模拟预测.pdf p24-39 · 建议配合「历年真题」页模拟卷练习</span></div>
-  <div class="warn">⚠️ 历年真题规律显示，案例分析常呈现「除第一题外全部超纲」风格：<b>第一题稳考质量属性+架构风格+六要素</b>；数据库≈Redis 几乎每年必考；其余三题陌生架构图看图填空，用「超纲题三种类型」技巧选做。不超纲备选：DFD/ER/UML。本页 34 卡即按此分档：红=必背（双押命中 + Redis 首考候选增补），橙=重点，蓝=次重点。</div>
-  <div id="empty">（无匹配卡片）</div>
+  <div class="pt"><span id="ptext">已推演通关 0/8 母题</span><span>正确用法：先读场景自己列提纲 → 对照破题框架 → 用条件反转检验是否真懂</span></div>
+  <div class="guide-box">
+    💡 <b>为什么不做“案例死背诵卡”？</b> 软考案例（5 选 3）每年都会换业务壳子，背旧题的 <code>(1)=b (2)=a</code> 毫无迁移价值。本页将高频考场题型提炼为 <b>8 个完整母题</b>：每题自带<b>业务约束 + 拓扑上下文</b>，按「<b>自己审题 → 破题框架 → 机考踩分答法 → 条件反转举一反三</b>」四步推进，真正练出架构权衡直觉。
+  </div>
+  <div id="empty">（无匹配母题）</div>
   <div id="body"></div>
-<div class="note" style="margin-top:18px;border-left:4px solid var(--acc)"><b>🚀 想要更系统的全量案例题库与深度解析？</b><br><b>软考搭子 Pro</b> 提供开箱即用的完整备考资料包与案例专项实战支持，省去自行整理题库与解析的时间。<div style="margin-top:8px"><a class="chip" style="background:var(--acc);color:#fff;border-color:var(--acc);font-weight:700" href="index.html#pro-upgrade">了解软考搭子 Pro（首发早鸟 ¥39.9）→</a></div></div></main>
-<footer>单文件离线可用 · 软考系统架构设计师案例分析高频专题整理· 勾选进度存于本机 localStorage(yc-done)</footer>
-<script>
-/* ============ 数据：10 套 29 卡 + 增补 Redis 首考候选 5 卡 ============ */
-const SEC = [
-{id:"s1",name:"一 质量属性",full:"试题一 质量属性+架构风格",pr:1,pg:"p24-25",cards:[
- {id:"c01",t:"十个场景→质量属性",cue:"电池监测平台：10 个质量属性场景逐条判属性",a:`<ul>
-<li>① 50万条/秒峰值 1 秒内入库筛查 → <b>性能</b></li>
-<li>② 换 LSTM→Transformer 只动插件 ≤4人天 → <b>可修改性</b></li>
-<li>③ Broker 宕机 10 秒内路由不丢数据 → <b>可用性</b></li>
-<li>④ 提交后 30 分钟内完成集成测试≥95% → <b>可测试性</b></li>
-<li>⑤ 伪造终端 5 次尝试阻断 30 分钟并记录 → <b>安全性</b></li>
-<li>⑥ 监管政策变化修改终端软件 → <b>可维护性</b></li>
-<li>⑦ 10万辆→100万辆只加分区/计算节点不改代码 → <b>可伸缩性</b></li>
-<li>⑧ 四项操作必须全部成功完成 → <b>功能性</b></li>
-<li>⑨ 单体演进为事件驱动微服务，不许推翻重写 → <b>可变性</b></li>
-<li>⑩ 对接 OCPP 标准协议+JSON，映射≤40行 → <b>互操作性</b></li></ul>
-<b>判据抓手：</b>吞吐/延迟→性能；故障恢复→可用性；未授权访问→安全性；变更成本→可修改性；验证时间→可测试性；容量增长→可伸缩性；跨系统协议→互操作性。`},
- {id:"c02",t:"六要素拆场景",cue:"用六要素描述场景②（换模型）与场景⑤（伪造终端）",a:`<table><tr><th>要素</th><th>场景②</th><th>场景⑤</th></tr>
-<tr><td>刺激源</td><td>用户</td><td>伪造终端</td></tr>
-<tr><td>刺激</td><td>更换（算法模型）</td><td>尝试接入平台</td></tr>
-<tr><td>环境</td><td>设计时</td><td>运行时</td></tr>
-<tr><td>制品</td><td>电池健康评估算法模块</td><td>车联网身份认证与接入控制模块</td></tr>
-<tr><td>响应</td><td>替换插件并重配，不改采集/推送模块</td><td>完全阻断接入并记录攻击源</td></tr>
-<tr><td>响应度量</td><td>≤4人天</td><td>至少30分钟</td></tr></table>
-<b>口诀：</b>源、激、环、制、响、度（刺激源/刺激/环境/制品/响应/响应度量）。`},
- {id:"c03",t:"事件驱动 vs 分层选型",cue:"该平台选事件驱动还是分层？为什么？",a:`<b>选事件驱动架构风格。</b><ul>
-<li>车载终端大量实时上传，触发清洗→特征→评估→预警→App推送/售后通知一连串处理，<b>异步、解耦、事件触发</b>特征明显</li>
-<li>“数据上传”事件扇出多条流程，“故障预警”事件再触发推送与通知</li>
-<li>事件驱动利于<b>高吞吐、松耦合、可扩展</b>，比分层更契合</li></ul>`}]},
-{id:"s2",name:"二 Web工单",full:"试题二 Web架构分析1（医院工单）",pr:2,pg:"p25-27",cards:[
- {id:"c04",t:"RPC vs 消息队列",cue:"两工原理各一句 + 工单系统推荐哪个、四条理由",a:`<b>RPC：</b>像调本地方法一样调远程服务，同步阻塞等结果。<br><b>MQ：</b>生产者发消息入队，消费者异步拉取，双方解耦、不必同时在线。<br><b>推荐消息队列：</b><ul>
-<li><b>异步解耦</b>：创建后要发邮件/信件/预警多个动作，异步化不阻塞主流程</li>
-<li><b>削峰填谷</b>：周一上午工单爆发，MQ 缓冲防冲垮后端</li>
-<li><b>可靠性</b>：持久化，接收方暂不可用也不丢消息</li>
-<li><b>业务匹配</b>：通知/预警无需同步等结果，天然适合异步</li></ul>`},
- {id:"c05",t:"HTTP vs WebSocket 表",cue:"补全 5 空 + 实时预警选谁、三条理由",a:`<table><tr><th>维度</th><th>HTTP</th><th>WebSocket</th></tr>
-<tr><td>连接方式</td><td>短连接</td><td>①<b>长连接</b></td></tr>
-<tr><td>通信方向</td><td>②<b>单向通信</b></td><td>双向通信</td></tr>
-<tr><td>数据交互</td><td>客户端主动请求</td><td>③<b>客户端或服务端均可主动发送</b></td></tr>
-<tr><td>连接保持</td><td>④<b>一次请求完成后关闭</b></td><td>握手一次后保持</td></tr>
-<tr><td>适用场景</td><td>请求-响应</td><td>⑤<b>实时推送（聊天/预警）</b></td></tr></table>
-<b>选 WebSocket：</b>服务端要主动推送；长连接实时性高；HTTP 轮询耗资源且实时性差。`},
- {id:"c06",t:"架构图选件+微服务划分",cue:"四层空白选件（Nginx/RabbitMQ/Redis/MySQL）+ 列≥4个微服务",a:`<b>填空：</b>接入层①=c Nginx；消息层②=e RabbitMQ；数据层③=g Redis、④=a MySQL。<br><b>微服务（任答4+）：</b>工单提交（校验入库+发MQ）｜工单流转（状态机+派单）｜预警扫描（定时扫超时触发事件）｜消息通知（消费MQ发邮件/站内信）｜工单评价｜基础配置（类型/优先级/流程模板）。`}]},
-{id:"s3",name:"三 港口TOS",full:"试题三 Web架构分析2（智慧港口）",pr:2,pg:"p27-29",cards:[
- {id:"c07",t:"分层架构 8 空选件",cue:"设备层→应用层 8 个空白（备选 a-j 各用一次）",a:`<b>(1)</b> b 物联网网关 ｜ <b>(2)</b> a 协议适配层 ｜ <b>(3)</b> d Kafka ｜ <b>(4)</b> h 作业计划服务（还接船公司/海关/堆场外部系统）｜ <b>(5)</b> f 实时调度服务 ｜ <b>(6)</b> c 作业回放服务 ｜ <b>(7)</b> e 关系数据库（业务数据）｜ <b>(8)</b> g 时序数据库（设备实时数据）。<br><span class="src">套路：接入层=网关+协议适配；消息层=Kafka；服务层按功能命名；数据层按数据形态分库。</span>`},
- {id:"c08",t:"三层库 vs 关系库对比",cue:"张工(传统三层直写关系库) vs 李工(Kafka+分层存储)：三维度对比+结论",a:`<ul>
-<li><b>写入性能</b>：关系库 B+树随机写+事务开销扛不住每秒数千条；Kafka 零拷贝+顺序读写支撑百万级/秒；时序库 LSM Tree 随机写转顺序写，同样高吞吐</li>
-<li><b>存储成本</b>：关系库无专门压缩、成本高；时序库差分/游程编码压缩约 1/10，长期归档对象存储更省</li>
-<li><b>查询效率</b>：关系库大表全扫随数据量劣化；时序库按时间分区，只扫对应分区</li></ul>
-<b>结论选李工：</b>高频上报+数据量大+时序特征明显，Kafka 解耦接入与处理，两库分层各司其职。`},
- {id:"c09",t:"回放不影响实时的机制",cue:"历史回放如何与实时调度协同、互不影响？",a:`<ul>
-<li>回放服务独立部署、<b>只读</b>不下发控制指令，拥有独立查询通道与线程池</li>
-<li>查<b>只读副本</b>而非主节点，避免查询负载影响写入</li>
-<li>独立连接池，不与实时服务共享连接资源</li>
-<li>设 <b>CPU/内存配额</b>，超限限流回放而非影响实时</li>
-<li>超长时间段回放从<b>对象存储</b>加载归档数据，完全脱离在线存储</li></ul>`}]},
-{id:"s4",name:"四 DFD停车",full:"试题四 结构化分析DFD（无人停车）",pr:2,pg:"p29-31",cards:[
- {id:"c10",t:"外部实体+数据存储",cue:"E1-E5 实体名；D1-D3 存储名",a:`<b>实体：</b>E1 车辆 ｜ E2 车主 ｜ E3 支付系统 ｜ E4 管理人员 ｜ E5 道闸控制系统。<br><b>存储：</b>D1 停车记录表 ｜ D2 会员信息表 ｜ D3 基础信息表。<br><span class="src">技巧：实体=系统外的人/系统；存储=“表”；从说明动词找加工、名词找实体/存储。</span>`},
- {id:"c11",t:"补数据流四条",cue:"图1-2 缺失的数据流及起点→终点",a:`<ul>
-<li>计费规则信息：D3 → P3（计费）</li>
-<li>道闸控制请求：P1（车牌识别）→ P5（道闸控制）</li>
-<li>更新车位信息：P5 → D3</li>
-<li>更新余额：P3 → D2（会员信息表）</li></ul>`},
- {id:"c12",t:"道闸控制加工的结构化语言",cue:"用结构化语言描述“道闸控制”加工逻辑",a:`<pre>IF 道闸执行状态正常
-    IF 车辆入场 THEN 存车牌号及入场时间于停车记录; 修改空余车位数;
-    ELSEIF 车辆出场 THEN 更新停车状态; 修改空余车位数;
-    ENDIF
-ELSEIF 道闸重置系统出现问题 THEN
-    向管理人员发送异常告警; 管理人员安排故障排查;
-ENDIF</pre>
-<span class="src">顺序+选择(IF/ELSE)+重复(WHILE) 三结构即可，变量名取自说明原文。</span>`}]},
-{id:"s5",name:"五 UML医院",full:"试题五 面向对象分析（互联网医院）",pr:1,pg:"p31-33",cards:[
- {id:"c13",t:"边界/控制/实体类",cue:"顺序图 8 个对象按三类归类",a:`<b>边界类</b>（系统与外界交互）：问诊界面、患者App<br>
-<b>控制类</b>（业务逻辑/协调）：诊断控制、医生服务、消息队列、汇总程序<br>
-<b>实体类</b>（持久信息）：患者、医生<br>
-<span class="src">口诀：界面是边界、业务是控制、数据是实体。</span>`},
- {id:"c14",t:"用例图 11 空",cue:"用例①-⑧ 与关系⑨-⑪ 填空",a:`<b>用例：</b>①更新个人信息 ②选择医生 ③评价问诊 ④在线接诊 ⑤出具电子处方 ⑥查看处方 ⑦管理用户 ⑧管理处方<br>
-<b>关系：</b>⑨ include（包含） ⑩ extend（扩展） ⑪ extend<br>
-<span class="src">「查看问诊记录」「维护药品」是已给定的具体用例；include=必发生子流程，extend=可选/条件分支。</span>`},
- {id:"c15",t:"同步 vs MQ + 开方后操作",cue:"诊断完成通知 App+汇总程序用同步还是 MQ？开处方后系统要做什么？",a:`<b>用消息队列。</b>两个接收方独立且都不阻塞主流程；异步解耦——发完消息即返回；同步通知会因一方延迟/故障卡死诊断流程；MQ 还有重试与削峰。<br>
-<b>开方后核心操作：</b>①保存处方记录（持久化）②保存诊断记录（关联患者/医生/处方/医嘱）③触发通知——同步通知患者App，经 MQ 发诊断完成事件供汇总程序异步消费。`}]},
-{id:"s6",name:"六 Redis",full:"试题六 数据库Redis（在线票务）",pr:1,pg:"p33-34",cards:[
- {id:"c16",t:"缓存击穿+两方案",cue:"击穿原因影响；互斥锁 vs 逻辑过期+异步更新 优缺点",a:`<b>击穿：</b>热点 Key 失效瞬间大量请求同时未命中全部打到数据库。与穿透区别：数据存在只是缓存刚失效。<br>
-<b>互斥锁：</b>未命中先抢分布式锁，抢到的查库重建缓存，其他等待重查。<br>优：强一致、防击穿；缺：锁竞争延迟、需处理锁超时死锁。<br>
-<b>逻辑过期+异步更新：</b>不设物理 TTL，加逻辑过期字段；逻辑过期后请求触发异步更新但<b>立即返回旧数据</b>。<br>优：快、吞吐高；缺：弱一致读到旧数据。<br>
-<span class="src">选型：一致性高（库存扣减）用锁；容忍短暂不一致求高并发（详情页）用逻辑过期。</span>`},
- {id:"c17",t:"布隆过滤器+淘汰策略",cue:"布隆原理为何拦穿透；“定期+惰性删除”失效场景；内存淘汰机制",a:`<b>布隆：</b>二进制向量+多个哈希函数；合法 ID 先映射置 1；查询任一位为 0 → <b>一定不存在</b>直接返回，从源头拦截恶意查不存在 ID；全 1 只是可能存在（误判率可&lt;1%）。<br>
-<b>删除策略失效：</b>定期删除没删到 + 此后一直无人访问（惰性也未触发）→ Key 长期占内存，大量堆积内存飙升。<br>
-<b>内存淘汰（原卷六种）：</b>①已设过期集合中淘汰最近最少使用 ②淘汰即将过期的 ③已设过期集合中任意 ④所有数据集淘汰最近最少使用 ⑤所有数据集任意 ⑥淘汰剩余生存时间最短的。`},
- {id:"c18",t:"主从复制+丢数据防护",cue:"全量/增量同步流程；哨兵切换为何丢数据；≥2条防护措施",a:`<b>全量：</b>从节点 PSYNC → 主返回版本信息 → 主 BGSAVE 生成 RDB → 发送 RDB → 从清空并加载 → 主补发 RDB 期间写命令 → 从执行完成。<br>
-<b>增量：</b>从带 replid+offset 发 PSYNC → 主判断缺失在 repl_baklog 内 → 返回 CONTINUE 从 offset 续传。<br>
-<b>丢数据原因：</b>复制是<b>异步</b>的，主写成功立即返回不等从确认；主在同步完成前宕机即丢失。<br>
-<b>防护：</b>①min-replicas-to-write + min-replicas-max-lag（不足 N 个从且延迟超标则拒绝写入）②关键数据同步等待至少一个从确认 ③Redis Cluster 多分片多副本 ④锁定数据定期与数据库对账。`}]},
-{id:"s7",name:"七 鸿蒙",full:"试题七 鸿蒙架构",pr:3,pg:"p34-35",cards:[
- {id:"c19",t:"鸿蒙六层填空",cue:"架构图 (1)-(6)",a:`<b>(1)</b>应用层 <b>(2)</b>应用框架层 <b>(3)</b>系统服务层 <b>(4)</b>内核层 <b>(5)</b>基础软件服务子系统集 <b>(6)</b>硬件服务子系统集<br>
-<span class="src">底层：Linux Kernel / LiteOS，经 KAL 内核抽象层上抬；驱动为 HDF 框架。</span>`},
- {id:"c20",t:"四特性+分布式四优势",cue:"鸿蒙四个技术特性；分布式优势四方面及含义",a:`<b>四特性：</b>①分布式架构首次用于终端 OS，跨终端无缝协同 ②确定时延引擎+高性能 IPC 天生流畅 ③微内核重塑可信安全 ④统一 IDE 一次开发多端部署。<br>
-<b>分布式四优势：</b><ul>
-<li><b>分布式软总线</b>：设备互联统一基座，快速发现连接、高效分发传输</li>
-<li><b>分布式设备虚拟化</b>：多设备融合成超级虚拟终端，按能力匹配执行硬件</li>
-<li><b>分布式数据管理</b>：数据不绑定单设备，跨设备无缝衔接</li>
-<li><b>分布式任务调度</b>：远程启动/调用/连接/迁移，按能力位置状态选设备</li></ul>`}]},
-{id:"s8",name:"八 微服务",full:"试题八 微服务（电商平台）",pr:2,pg:"p35-36",cards:[
- {id:"c21",t:"RESTful 五优势",cue:"200字内说明微服务间 RESTful API 优势",a:`<ul>
-<li><b>标准通信</b>：基于 HTTP，服务间集成简单</li>
-<li><b>统一资源操作</b>：GET/POST/PUT/DELETE 直观易懂</li>
-<li><b>无状态</b>：请求自含全部信息，不必跨请求维护状态</li>
-<li><b>支持缓存</b>：HTTP 头控制缓存行为提升性能</li>
-<li><b>易扩展</b>：随时加新资源与方法</li></ul>`},
- {id:"c22",t:"容器化五作用",cue:"300字内阐述容器化在微服务中的作用",a:`<ul>
-<li><b>环境一致性</b>：服务+依赖打包为独立运行单元，开发/测试/生产一致</li>
-<li><b>资源隔离</b>：CPU/内存/网络互不抢占</li>
-<li><b>快速部署伸缩</b>：配合编排工具自动部署、扩缩容</li>
-<li><b>简化运维</b>：监控/重启/日志/排障统一</li>
-<li><b>提升效率</b>：比物理机/虚拟机开销小，资源利用率高</li></ul>`},
- {id:"c23",t:"ServiceMesh vs ESB 表",cue:"五维对比表填空",a:`<table><tr><th>特性</th><th>服务网格</th><th>ESB</th></tr>
-<tr><td>实现原理</td><td>(1)<b>轻量级的基础设施层</b></td><td>重量级中间件</td></tr>
-<tr><td>作用</td><td>(2)<b>剥离并确保微服务间的通信、安全、监控和治理</b></td><td>消息路由/转换/管理实现服务集成</td></tr>
-<tr><td>治理能力</td><td>熔断、限流等</td><td>(3)<b>服务注册与管理、负载均衡、容错等</b></td></tr>
-<tr><td>调用方式</td><td>透明的分布式代理</td><td>(4)<b>指定的调用接口</b></td></tr>
-<tr><td>适用场景</td><td>(5)<b>服务众多、通信复杂、高可靠高安全的云应用</b></td><td>整合少量内部功能完善的服务实现共享重用</td></tr></table>`}]},
-{id:"s9",name:"九 嵌入式",full:"试题九 嵌入式（智能门禁）",pr:3,pg:"p36-38",cards:[
- {id:"c24",t:"RTOS vs Linux 五维表",cue:"①-⑤ 填空",a:`<table><tr><th>维度</th><th>RTOS</th><th>Linux</th></tr>
-<tr><td>安全性</td><td>①<b>安全性弱，缺乏内存保护</b></td><td>强，具备内存管理和进程隔离</td></tr>
-<tr><td>实时性</td><td>②<b>实时性高</b></td><td>③<b>实时性相对较低</b></td></tr>
-<tr><td>资源占用</td><td>④<b>资源占用小</b></td><td>大（几MB~几百MB）</td></tr>
-<tr><td>启动速度</td><td>快（毫秒级）</td><td>⑤<b>启动速度慢</b></td></tr>
-<tr><td>场景</td><td>仪表/电机控制等硬实时</td><td>多功能、网络通信复杂</td></tr></table>`},
- {id:"c25",t:"处理器选型论证",cue:"P1-P4 优缺点一句话+推荐谁",a:`<b>P1</b>：识别30帧/采集20ms 双最快，实时最好，但最贵(80元)最耗(5W)——不计成本场景。<br>
-<b>P2</b>：15帧/35ms 中偏下，便宜低耗，均衡但性能弱。<br>
-<b>P3</b>：25帧/25ms 中上，60元/4W 适中。<br>
-<b>P4</b>：10帧/40ms 双最慢实时最差，最便宜最省电。<br>
-<b>推荐 P3：</b>性能中上满足 &lt;1s 开锁；价格功耗可控，综合性价比最高；P1 溢价过高，P2/P4 体验风险。`},
- {id:"c26",t:"选 Linux 的好处",cue:"列举 5 条",a:`①开源免费无授权费 ②网络协议栈强大 ③驱动生态丰富开发周期短 ④内存管理完善、进程隔离稳定 ⑤多任务抢占式调度 ⑥工具链成熟社区活跃 ⑦复杂文件系统便于日志。（答任意5条）`}]},
-{id:"s10",name:"十 EAI/SOA",full:"试题十 EAI 和 SOA",pr:3,pg:"p38-39",cards:[
- {id:"c27",t:"EAI 集成方式填空",cue:"EAI 四类；数据集成三模式中 (4)(5)",a:`EAI 包括：<b>(1)表示集成（界面集成）</b>、数据集成、控制集成、<b>(2)业务流程集成（过程集成）</b>；<b>(3)</b>=业务流程集成（为实现整体业务目标定义/关联/管理业务过程，支持 B2B）。<br>
-数据集成三模式：<b>(4)数据联邦</b>（各应用共访一个全局虚拟库）；<b>(5)基于接口的数据集成</b>（用适配器相互调用）。`},
- {id:"c28",t:"SOA 六层服务",cue:"以服务为中心集成架构的 (1)-(6)",a:`<b>(1)开发服务</b>：贯穿软件生命周期全程的开发平台。<br><b>(2)业务创新和优化服务</b>：监控运行时业务性能并适应变化。<br><b>(3)控制服务</b>：实现人/流程/信息集成的服务。<br><b>(4)连接服务</b>：经企业服务总线 ESB 提供连接性。<br><b>(5)业务逻辑服务</b>：实现业务逻辑（含业务应用/伙伴服务/应用与信息资产）。<br><b>(6)IT 服务管理</b>：安全/目录/系统管理/资源虚拟化等基础设施管理。`},
- {id:"c29",t:"SOA 角色交互 4 空+技术",cue:"查找/发布/描述/连接各用什么；UDDI/WSDL/SOAP 一句话",a:`服务请求者 <b>(1)UDDI 查找</b> 服务注册；服务提供者 <b>(2)UDDI 发布</b> 到注册；请求者经 <b>(3)WSDL 描述</b> 获取服务说明；双方以 <b>(4)SOAP 连接</b> 通信。<br>
-<b>UDDI</b>：统一描述/发现/集成，全球注册体系中相互发现。<b>WSDL</b>：XML 语言，说明服务做什么/怎么访问/位于何处。<b>SOAP</b>：分布式环境交换信息的轻量 XML 协议，四部分=封装+编码规则+RPC 表示+绑定。`}]}
-];
-SEC.push({id:"s11",name:"十一 Redis首考",full:"增补·Redis 首考候选（2018-2026 全史从未考）",pr:1,pg:"脑图13章黄标·集训页g7",cards:[
- {id:"c30",t:"哨兵模式与故障转移",cue:"哨兵三职责？主观下线 vs 客观下线(quorum)？故障转移完整流程？",a:`<b>三职责</b>：监控(持续ping主从)、选主(判定下线并主持转移)、通知(客户端与其他哨兵)。<br>
-<b>主观下线</b>：单个哨兵在 down-after-milliseconds 内未收到主库响应→初判。<br>
-<b>客观下线</b>：判主观下线的哨兵数 ≥ <b>quorum</b>(法定票数)→确认。<br>
-<b>转移流程五步</b>：①在线哨兵竞选领头(Raft思路,先到先得拉票,需过半+1) ②领头选新主：过滤断连久的从库→按 replica-priority 优先级→<b>复制偏移量 offset 最大</b>(数据最全)→runid 字典序最小 ③其余从库改 replicaof 指向新主 ④旧主恢复后降级为从库 ⑤通知客户端并更新配置。<br>
-<b>与Cluster区别</b>：哨兵=只做高可用不分片(容量受单机限制)；Cluster=分片+高可用去中心化。`},
- {id:"c31",t:"缓存雪崩",cue:"与击穿的区别？三层对策话术？",a:`<b>定义</b>：大量 key <b>同一时刻集体失效</b>(统一TTL到期/缓存服务宕机)→请求全量打到数据库压垮系统。<br>
-<b>与击穿区别</b>：击穿=单个热点key失效；雪崩=大面积同时失效。<br>
-<b>三层对策</b>：①预防：<b>TTL加随机值</b>打散过期；热点数据不过期或逻辑过期+异步更新 ②高可用：主从+哨兵/Cluster集群，避免缓存整体宕机 ③兜底：多级缓存(本地Caffeine+Redis)、网关/Sentinel限流降级熔断、DB连接池上限保护。`},
- {id:"c32",t:"Redis 事务",cue:"四个命令？入队错误 vs 运行时错误？为什么不回滚？原子性替代方案？",a:`<b>四命令</b>：MULTI 开队→命令入队(返回QUEUED)→EXEC 原子执行；DISCARD 放弃；<b>WATCH 乐观锁</b>(被监视key在EXEC前被改→事务失败返回nil，客户端重试=CAS)。<br>
-①入队阶段语法错误→<b>整个事务放弃</b> ②执行阶段运行时错误(如对String用LPUSH)→<b>其余命令照常执行，不回滚</b>(与关系库事务最大区别) ③不回滚理由：错误仅由编程错误引起，回滚不能挽救，保持简单高效。<br>
-<b>原子性替代</b>：WATCH+重试=乐观锁；Lua 脚本单线程整体原子执行。`},
- {id:"c33",t:"热 Key 与大 Key",cue:"各自定义/危害/发现命令/解决方案？",a:`<b>热Key</b>：单key访问量极端集中(爆款商品)→单分片CPU/带宽打满、集群负载不均。发现：redis-cli <b>--hotkeys</b>、代理层统计。解法：本地缓存多级化(Caffeine+Redis)、key加随机后缀打散多副本随机读、读写分离从库承载、限流。<br>
-<b>大Key</b>：value过大(String&gt;1MB或集合元素过万)→慢查询阻塞单线程、网络拥塞、删除卡顿。发现：redis-cli <b>--bigkeys</b>、RDB离线分析。解法：按业务拆分多key/hash分桶、压缩(gzip/snappy)、<b>UNLINK异步删除</b>代替DEL、过期时间打散。`},
- {id:"c34",t:"Cluster 架构",cue:"16384槽怎么算？MOVED/ASK重定向？gossip？故障转移谁判定？与哨兵区别？",a:`<b>定位</b>：分片+高可用一体，<b>去中心化</b>(无哨兵节点)，每个主节点带从节点。<br>
-<b>16384哈希槽</b>：slot = <b>CRC16(key) mod 16384</b>；槽分配到各主节点；客户端直连任意节点，key不属该节点返回<b>MOVED重定向</b>(智能客户端本地缓存槽映射)；迁移期间ASK临时重定向。<br>
-<b>gossip协议</b>：节点间PING/PONG传播集群状态(对比哨兵集中式监控)。<br>
-<b>故障转移</b>：主节点被<b>半数以上主节点</b>判定下线→其从库发起选举当新主。扩容=resharding迁槽。<br>
-<b>局限</b>：多key操作/事务受跨槽限制，客户端更复杂。`}]});
 
-/* ============ 渲染与交互 ============ */
-const ALL=[];SEC.forEach(s=>s.cards.forEach(c=>{c.sec=s;ALL.push(c)}));
-let TAB='all', FIL='all', Q='';
-let done={};try{done=JSON.parse(localStorage.getItem("yc-done")||"{}")}catch(e){}
-function saveDone(){try{localStorage.setItem("yc-done",JSON.stringify(done))}catch(e){}}
+  <div class="bottom-banner">
+    <div>
+      <b>⚔️ 想体验“考官级追问 + 逐点踩分批改”？</b>
+      <div style="font-size:.86em;color:var(--sub);margin-top:3px">静态母题帮你建立框架；<b>软考搭子 AI 私教完整包</b>会在对话里针对你的作答逐条揪出漏掉的权衡代价，并按 SM-2 遗忘曲线自动安排错因回炉。</div>
+    </div>
+    <a class="pbtn fill" href="index.html#pro-upgrade" style="padding:8px 16px;font-size:.88em">查看 AI 私教完整包（早鸟 ¥39.9）→</a>
+  </div>
+</main>
+
+<div class="toast" id="toast">已复制到剪贴板</div>
+<footer>软考搭子开源备考手册 · 原创脱敏母题推演，不含受版权保护的商业原题 · 进度存本机 localStorage(cd-v2-done)</footer>
+
+<script>
+const CASES = [
+{
+  id:"m1", pr:1, tag:"必考第 1 题", title:"质量属性效用树、六要素与架构风格选型",
+  meta:"几乎每年必考 · 25 分保底",
+  scene:`某新能源车企建设「车联网电池健康监测平台」，接入 10 万辆在线车辆，预计 3 年内扩容至 100 万辆。平台需实时接收车载终端上报的电芯电压/温度流，经清洗、特征提取、健康度模型评估后，触发故障预警并同步推送至车主 App 与售后工单系统。
+架构评审提出以下 6 条核心质量需求：
+① 峰值 50 万条/秒上报，系统须在 1 秒内完成入库与异常筛查；
+② 将健康评估模型从 LSTM 替换为 Transformer 时，仅修改算法插件且工作量 ≤ 4 人天；
+③ 消息 Broker 单节点宕机后，10 秒内自动切换路由且不丢消息；
+④ 检测到伪造终端连续 5 次非法接入尝试时，阻断该终端 30 分钟并审计落库；
+⑤ 车辆规模从 10 万增至 100 万时，仅通过增加分区和计算节点即可支撑，无需改业务代码；
+⑥ 对接第三方充电桩 OCPP 标准协议与 JSON 数据映射，适配代码 ≤ 40 行。`,
+  topo:`[车载终端 10w→100w] ──(实时上报)──▶ [接入网关 / Broker]
+                                            │
+        ┌───────────────┬───────────────────┼───────────────────┐
+        ▼               ▼                   ▼                   ▼
+   [清洗服务]      [特征与模型评估]     [故障预警服务]      [历史归档]
+                                            │
+                                   ┌────────┴────────┐
+                                   ▼                 ▼
+                              [车主 App]        [售后工单]`,
+  questions:[
+    "逐条判断需求 ①~⑥ 分别对应的质量属性。",
+    "用质量属性场景「六要素」规范描述需求 ②（模型替换）与需求 ④（伪造终端阻断）。",
+    "架构组在「经典分层架构」与「事件驱动架构」之间产生分歧，请给出选型结论并说明理由。"
+  ],
+  frame:`<ul>
+<li><b>质量属性判据速查</b>：看关键词而非死背——吞吐/延迟/QPS=<b>性能</b>；故障/宕机后多久恢复=<b>可用性</b>；修改代码/换插件耗时 ≤N 人天=<b>可修改性</b>；加机器/分区不改代码=<b>可伸缩性</b>；防非法/伪造/加密=<b>安全性</b>；对接外部标准协议=<b>互操作性</b>。</li>
+<li><b>六要素口诀（源激环制响度）</b>：刺激源（谁发起）→ 刺激（发生了什么）→ 环境（设计时/运行时）→ 制品（受影响的模块/系统）→ 响应（系统动作）→ 响应度量（可量化指标，如 ≤4 人天、30 分钟）。</li>
+<li><b>架构风格选型框架</b>：先看数据流向与耦合特征——存在「一次上报扇出多路下游（清洗/评估/预警/推送）」且吞吐极高，优先<b>事件驱动</b>；若流程强顺序同步、低并发，则分层即可。</li>
+</ul>`,
+  answer:`<p><b>问题 1：</b>①性能 ②可修改性 ③可用性 ④安全性 ⑤可伸缩性 ⑥互操作性。</p>
+<p><b>问题 2（六要素）：</b></p>
+<table>
+<tr><th>要素</th><th>需求 ②（换算法模型）</th><th>需求 ④（阻断伪造终端）</th></tr>
+<tr><td>刺激源</td><td>系统维护人员/算法工程师</td><td>外部伪造车载终端</td></tr>
+<tr><td>刺激</td><td>更换电池健康评估算法模型</td><td>连续 5 次非法尝试接入平台</td></tr>
+<tr><td>环境</td><td>设计时 / 维护期</td><td>正常运行时</td></tr>
+<tr><td>制品</td><td>电池健康评估算法插件模块</td><td>车联网身份认证与接入控制模块</td></tr>
+<tr><td>响应</td><td>替换插件并重配，不修改采集与推送模块</td><td>阻断该终端接入并记录攻击源审计日志</td></tr>
+<tr><td>响应度量</td><td>修改工作量 ≤ 4 人天</td><td>阻断持续至少 30 分钟</td></tr>
+</table>
+<p><b>问题 3：推荐事件驱动架构风格。</b>理由：①车载数据高频实时上报，触发清洗→评估→预警→App/售后多条下游链路，天然具备<b>事件扇出与异步解耦</b>特征；②各下游消费速度不同，事件总线可削峰填谷，避免售后工单延迟反向拖垮数据采集；③后续新增「保险风控订阅」等模块只需订阅事件，满足高吞吐与可扩展要求。</p>`,
+  twists:[
+    {q:"变式 1：若题干改为「监管法规强制要求在 1 个月内修改终端上报合规字段」，应归为可修改性还是可维护性？", a:"归为<b>可维护性</b>（或按教材细分：外部政策/环境变化驱动的适应性维护偏可维护性；内部架构插件化、明确度量≤N人天的局部变更偏可修改性）。考场若遇易混点，把「面向外部环境变化/降低变更影响面」的理由写全可稳拿分。"},
+    {q:"变式 2：如果把系统换成「银行核心转账（要求一步步强一致扣款入账，失败立刻回滚给前端）」，还能选事件驱动吗？", a:"<b>不建议把核心扣款主链路做成纯异步事件驱动</b>。强一致同步返回场景更适合分层/调用-返回风格配合分布式事务，仅把「转账成功后的短信通知、积分累加」剥离到事件驱动异步处理。"}
+  ],
+  aiPrompt:"请你作为软考架构师案例阅卷考官，围绕「质量属性效用树 + 六要素 + 架构风格选型」给我出一道新的业务变式题（不要用车联网，换成智慧医疗或跨境支付场景），等我作答后按采分点批改并追问我的架构权衡代价。"
+},
+{
+  id:"m2", pr:1, tag:"高频 Web 架构", title:"高并发工单/审批系统：通信选型、分层选件与微服务拆分",
+  meta:"Web 架构必练 · 套路通用率极高",
+  scene:`某大型三甲医院上线「院内设备报修与运维工单平台」。每周一早高峰 8:00–9:30 报修量激增 10 倍。用户提交工单后，系统需要：①落库生成单号；②异步触发短信/企业微信通知维修班组；③启动超时预警扫描；④大屏监控室需要<b>秒级实时收到</b>超时工单弹窗推送。
+架构设计草图包含 4 个待填空白组件，备选池为：{a. MySQL, b. FTP, c. Nginx, d. Telnet, e. RabbitMQ, f. Memcached, g. Redis}：`,
+  topo:`[PC / 移动端 / 监控大屏]
+           │
+     ┌─────▼─────┐
+     │  (1) 接入  │  ◀── 反向代理与负载均衡
+     └─────┬─────┘
+           ▼
+   [工单业务微服务集群] ──(异步事件)──▶ [ (2) 消息队列 ] ──▶ [通知/预警消费服务]
+           │
+     ┌─────┴─────┐
+     ▼           ▼
+[ (3) 热点缓存 ] [ (4) 关系持久化 ]`,
+  questions:[
+    "工单创建后触发通知与预警，应采用 RPC 还是消息队列（MQ）？请对比两者原理并给出 4 条推荐理由。",
+    "监控大屏「超时工单实时弹窗」应选 HTTP 轮询还是 WebSocket？请从连接方式、通信方向、服务端主动推送能力三方面对比。",
+    "从备选池中填入架构图 (1)~(4) 对应的组件，并按单一职责原则划分至少 4 个核心微服务。"
+  ],
+  frame:`<ul>
+<li><b>RPC vs MQ 决策树</b>：需要<b>立即拿到返回值</b>决定下一步（如鉴权、查余额）→ 选 RPC；只需通知下游、允许短暂延迟、存在<b>一发多收（扇出）</b>或<b>波峰明显</b> → 选 MQ。</li>
+<li><b>分层架构看图填空万能口诀</b>：接入层=Nginx/API 网关；消息层=RabbitMQ/Kafka/RocketMQ；缓存层=Redis；业务持久化=MySQL；监控日志=ES/Prometheus。</li>
+<li><b>微服务拆分口诀</b>：按业务能力/状态机边界拆（提交、流转、预警、通知、基础配置），每个服务写清「管什么数据 + 核心职责」。</li>
+</ul>`,
+  answer:`<p><b>问题 1：</b>RPC 是同步远程过程调用，调用方阻塞等待结果；MQ 是生产-消费异步解耦模型，双方不必同时在线。<b>推荐 MQ</b>：①<b>异步解耦</b>：提交工单不必等短信/邮件发完才返回；②<b>削峰填谷</b>：缓冲周一早高峰 10 倍流量，保护数据库；③<b>高可靠</b>：消息持久化，通知服务短暂重启不丢单；④<b>一对多扇出</b>：同一工单事件同时驱动通知、预警、统计多个下游。</p>
+<p><b>问题 2：推荐 WebSocket。</b>HTTP 为短连接、单向请求-响应，服务端无法主动推送，靠前端轮询会造成大量无效请求与延迟；WebSocket 一次握手后保持<b>全双工长连接</b>，服务端检测到超时可立即主动推送给监控大屏，延迟低且带宽开销小。</p>
+<p><b>问题 3：</b>(1) c Nginx；(2) e RabbitMQ；(3) g Redis；(4) a MySQL。<br><b>微服务划分示例：</b>①工单提交服务（校验入库+发事件）；②工单流转服务（状态机与派单）；③预警扫描服务（定时检测超时触发告警）；④消息通知服务（消费 MQ 推送短信/企微）；⑤基础配置服务（设备类型、优先级与 SLA 模板）。</p>`,
+  twists:[
+    {q:"变式 1：引入 RabbitMQ 后，如何防止「工单已入库但发 MQ 失败」或「消费端重复推送 2 次短信」？", a:"①防丢：采用<b>本地消息表（Outbox）</b>或事务消息，保证入库与发消息原子性 + 生产者 Confirm + 队列持久化；②防重：消费端按 <code>工单ID+通知类型</code> 建唯一幂等键（Redis SetNX 或数据库唯一索引），消费前判重。"},
+    {q:"变式 2：如果大屏只需要「服务端单向推送告警」，不需要大屏反向发消息，除了 WebSocket 还有什么更轻量的协议？", a:"<b>SSE（Server-Sent Events）</b>：基于标准 HTTP 长连接、天然支持断线重连、网关穿透性好，适合单向流式推送（如监控推送、大模型流式输出）。"}
+  ],
+  aiPrompt:"请结合「高并发异步解耦与分层架构选型」给我出一道陌生业务场景的案例题（例如外卖派单或政务审批系统），包含同步/异步选型、协议对比和架构图 4 空选件，等我作答后逐问打分并追问消息积压和幂等处理。"
+},
+{
+  id:"m3", pr:2, tag:"IoT 与大数据存储", title:"高吞吐物联网/时序系统：分层存储权衡与读写隔离设计",
+  meta:"近年新热点 · 覆盖数据形态分库套路",
+  scene:`某智慧港口建设集装箱作业调度系统（TOS），场内 2000 台龙门吊、AGV 无人车每秒上报位置、载重、故障码等遥测数据（约 5 万条/秒，日增数十亿条）。同时，系统需管理船期计划、海关单证等强事务业务数据，并提供「近 30 天历史作业轨迹回放」功能。
+评审时出现两套方案：
+• 方案 A（张工）：传统三层架构，所有设备数据与业务数据统一写入主从 MySQL 关系库；
+• 方案 B（李工）：设备经物联网网关与协议适配层接入 Kafka，流式清洗后将设备遥测写入时序数据库（冷数据归档对象存储），业务单证写入关系数据库，并独立部署只读回放服务。`,
+  topo:`[龙门吊/AGV] ─▶ [物联网网关+协议适配] ─▶ [Kafka 缓冲]
+                                                │
+                       ┌────────────────────────┴────────────────────────┐
+                       ▼                                                 ▼
+             [实时调度 / 作业计划服务]                           [历史回放服务(只读)]
+               │                  │                                      │
+               ▼                  ▼                                      ▼
+       [MySQL 业务单证]    [时序库(主节点)] ──同步──▶ [时序库只读副本] / [对象存储归档]`,
+  questions:[
+    "从「写入性能、存储成本、查询效率」三个维度对比方案 A 与方案 B，并给出选型结论。",
+    "历史轨迹回放往往需要扫描大跨度时间数据，如何设计架构机制确保「回放查询绝不影响实时调度」？"
+  ],
+  frame:`<ul>
+<li><b>存储引擎选型三板斧</b>：凡是对比「关系库 vs 时序库/NoSQL」，直接套用三维度——①<b>写入结构</b>（B+树随机写+事务锁 vs LSM-Tree 顺序写/Kafka 零拷贝）；②<b>压缩与分级</b>（无专用压缩 vs 差分/游程编码 10:1 压缩 + 冷热分离对象存储）；③<b>查询索引</b>（大表全扫劣化 vs 按时间分区裁剪）。</li>
+<li><b>读写/冷热隔离五层防线</b>：服务进程隔离（独立部署）→ 线程池/连接池隔离 → 存储节点隔离（只读副本）→ 资源配额限流（CPU/内存/QPS 上限）→ 历史冷数据直查对象存储。</li>
+</ul>`,
+  answer:`<p><b>问题 1：推荐方案 B（李工）。</b></p>
+<table>
+<tr><th>对比维度</th><th>方案 A（统一写关系库）</th><th>方案 B（Kafka + 关系/时序分库）</th></tr>
+<tr><td>写入性能</td><td>B+ 树随机写 + 事务与索引开销，难以承受 5 万条/秒持续写入</td><td>Kafka 顺序写+零拷贝削峰；时序库基于 LSM-Tree 将随机写转顺序写，支撑高吞吐</td></tr>
+<tr><td>存储成本</td><td>行存无针对性压缩，单表膨胀快、扩容昂贵</td><td>时序库列存 + 差分/游程编码压缩率可达 1/10；冷数据沉降对象存储成本极低</td></tr>
+<tr><td>查询效率</td><td>海量历史表范围扫描性能急剧劣化</td><td>按时间窗口自动分区，查询仅扫描目标分区，聚合统计极快</td></tr>
+</table>
+<p><b>问题 2（回放不影响实时调度的 5 项隔离机制）：</b>①<b>服务与权限隔离</b>：回放服务独立部署且严格只读，禁止下发控制指令；②<b>存储副本隔离</b>：回放路由至时序库只读副本，不触碰实时写入主节点；③<b>连接池隔离</b>：使用独立数据库连接池与线程池，防止慢查询耗尽实时连接；④<b>资源配额与限流</b>：为回放设置独立 CPU/内存配额与并发上限，超限优先降级回放；⑤<b>冷热分离</b>：超长周期回放直接从对象存储加载归档文件，彻底脱离在线集群。</p>`,
+  twists:[
+    {q:"变式 1：若题干改为「设备位于偏远山区，网络极不稳定且靠电池供电，每小时仅上报 1 次心跳」，接入协议该选 HTTP 还是 MQTT/CoAP？", a:"优先选 <b>MQTT</b>（轻量级发布/订阅、报头最小仅 2 字节、支持断网重连与 QoS 0/1/2 及遗嘱消息）或 <b>CoAP</b>（基于 UDP、极低功耗，适合受限传感器）。HTTP 头部冗余且握手开销大，不适合弱网低功耗终端。"},
+    {q:"变式 2：如果既要做「毫秒级实时告警」，又要做「T+1 全量精确统计报表」，大数据架构选 Lambda 还是 Kappa？", a:"看是否需要历史全量重算且容忍双栈维护：<b>Lambda</b> 同时维护批处理层+速度层（精确但需维护两套代码）；<b>Kappa</b> 用 Kafka 保留历史日志，全部走单一流处理引擎（架构简洁，重算靠重置 offset 回放）。"}
+  ],
+  aiPrompt:"请以「高吞吐 IoT/大数据存储架构与隔离设计」为主题，出一道包含数据形态分库、读写隔离和冷热归档的软考案例题，等我给出方案后从存储底层原理和隔离盲区对我进行深度追问。"
+},
+{
+  id:"m4", pr:1, tag:"五年连考必杀", title:"Redis 高并发缓存：击穿/穿透/雪崩与主从一致性权衡",
+  meta:"数据库题头号高频 · 25 分核心",
+  scene:`某在线票务与电商平台采用「MySQL + Redis 主从哨兵」架构，热门演出开票与商品详情页峰值 QPS 达 5 万。目前采用 Cache-Aside（旁路缓存）模式。压测和线上陆续暴露出三类问题：
+① 某爆款商品缓存 TTL 到期瞬间，数千请求同时未命中并打穿至 MySQL，导致数据库 CPU 飙至 100%；
+② 恶意爬虫批量请求不存在的负数/随机商品 ID，缓存全部未命中，直接压垮数据库；
+③ 主节点发生硬件故障，哨兵自动将从节点提升为新主，但业务核对发现丢失了宕机前 200ms 内的已确认锁座记录。`,
+  topo:`[5万 QPS 请求] ─▶ [布隆过滤器(防穿透)] ─▶ [Redis 集群]
+                                                │ (热点失效防击穿)
+                                       ┌────────┴────────┐
+                                       ▼                 ▼
+                              [互斥锁重建(强一致)]  [逻辑过期异步重建(高可用)]
+                                       └────────┬────────┘
+                                                ▼
+                                           [MySQL 主库]`,
+  questions:[
+    "针对问题 ①（缓存击穿），对比「基于互斥锁的物理过期」与「逻辑过期 + 异步重建」两种方案的优缺点，并说明票务锁座与商品详情页分别该选哪一种。",
+    "针对问题 ②（缓存穿透），说明布隆过滤器的拦截原理及其局限性。",
+    "针对问题 ③，解释 Redis 主从切换为何会丢数据，并给出至少 3 条工程防护措施。"
+  ],
+  frame:`<ul>
+<li><b>缓存三兄弟精准区分</b>：<b>穿透</b>=查压根不存在的数据（布隆/空值缓存）；<b>击穿</b>=单个热点 Key 失效瞬间被并发打穿（互斥锁 vs 逻辑过期）；<b>雪崩</b>=大面积 Key 同时过期或缓存整体宕机（TTL 加随机值 + 集群高可用 + 限流降级）。</li>
+<li><b>一致性 vs 可用性选型铁律</b>：凡是「互斥锁 vs 逻辑过期」，核心就是 <b>CP vs AP 权衡</b>——宁可慢不能错（库存/余额）用互斥锁；宁可短暂读旧数据也不能卡顿超时（详情页/榜单）用逻辑过期。</li>
+<li><b>主从丢数据根因</b>：主从复制默认<b>异步</b>，主写完立刻 ACK 客户端，还没同步给从就宕机。</li>
+</ul>`,
+  answer:`<p><b>问题 1（击穿两方案对比）：</b></p>
+<table>
+<tr><th>维度</th><th>互斥锁（物理过期）</th><th>逻辑过期 + 异步重建</th></tr>
+<tr><td>一致性</td><td><b>强一致</b>（等重建完返回最新值）</td><td><b>最终一致</b>（重建窗口内返回旧值）</td></tr>
+<tr><td>性能/可用性</td><td>锁竞争导致大量线程阻塞/自旋，延迟抖动</td><td>主流程不阻塞、吞吐极高、高可用极佳</td></tr>
+<tr><td>复杂度/内存</td><td>实现简单，不占额外内存（需防死锁）</td><td>需维护逻辑过期字段与异步线程，内存略增</td></tr>
+<tr><td>场景选型</td><td><b>票务锁座 / 库存扣减</b>（强一致优先）</td><td><b>商品详情页 / 演出介绍</b>（高可用优先）</td></tr>
+</table>
+<p><b>问题 2（布隆过滤器）：</b>由二进制位数组与多个独立哈希函数组成。将所有合法商品 ID 预热映射并将对应位置 1。查询时若任意哈希位为 0，则<b>一定不存在</b>，直接拦截返回；若全为 1，则<b>可能存在</b>（存在极低误判率，且不支持直接删除元素，可定期重建或用计数布隆）。</p>
+<p><b>问题 3（主从丢数据原因与防护）：</b>原因在于 Redis 主从复制默认异步，主库写入内存即返回成功，未等待从库落盘即发生故障切换。<br><b>防护措施（任答 3+）：</b>①配置 <code>min-replicas-to-write</code> 与 <code>min-replicas-max-lag</code>，当健康从库不足或延迟超标时拒绝主库写入（缩小丢失窗口）；②关键锁座写入采用 <code>WAIT</code> 或直接落库 MySQL（半同步复制）作为权威数据源；③部署 Redis Cluster 多分片多副本；④建立异步对账任务，定期核对 Redis 锁座状态与数据库订单表。</p>`,
+  twists:[
+    {q:"变式 1：Cache-Aside 写操作为什么是「先更新数据库，再删除缓存」，而不是「先删缓存再更库」或「更新缓存」？", a:"①不更新缓存：并发写顺序错乱易脏，且冷数据白白计算浪费内存；②不先删缓存：删完缓存、还没更新完库时，并发读会把旧库数据重新塞回缓存导致长期不一致；③「先更库再删缓存」仍有极低概率并发不一致，可用<b>延迟双删 / 订阅 Binlog（Canal）异步删缓存 + 短 TTL 兜底</b>收敛。"},
+    {q:"变式 2：如果考场追问「哨兵模式故障转移的具体步骤」或「Redis 事务为何不回滚」，怎么答？", a:"①哨兵转移：主观下线 → 达 quorum 判定客观下线 → Raft 选领头哨兵 → 按优先级/<b>复制偏移量 offset 最大</b>/runid 最小选新主 → 其余从库改 <code>replicaof</code> → 旧主恢复降为从；②Redis 事务：入队语法错整体放弃，<b>运行时错其余照常执行不回滚</b>（官方为保持简单高效），强原子性需用 <b>WATCH 乐观锁</b>或 <b>Lua 脚本</b>。"}
+  ],
+  aiPrompt:"请结合「Redis 缓存击穿/一致性/哨兵转移」给我做一轮苏格拉底式案例拷打：先抛一个高并发故障场景，每当我给出方案，你就从极端并发、主从切换、热 Key/大 Key 角度继续追问漏洞。"
+},
+{
+  id:"m5", pr:1, tag:"分布式核心权衡", title:"分布式一致性与事务：CAP/BASE、2PC/TCC/本地消息表/Saga",
+  meta:"分布式架构高频 · 案例与论文通吃",
+  scene:`某跨境电商系统拆分为「订单服务、库存服务、支付服务、积分服务」，各服务拥有独立 MySQL 数据库。用户下单支付时需同时完成：扣减库存、生成支付流水、变更订单状态、发放用户积分。
+压测发现：早期使用数据库 XA（2PC）分布式事务时，高并发下锁等待严重，TPS 跌破 200；若完全去掉事务控制，一旦支付成功但积分或库存接口超时，就会出现资损或账实不平。`,
+  topo:`[用户下单支付]
+       │
+       ├──(强一致核心链路)──▶ [订单服务] ◀──▶ [库存/支付服务]  (TCC / 事务消息)
+       │
+       └──(最终一致非核心)──▶ [本地消息表 / MQ] ──▶ [积分服务(幂等消费)] ──▶ [T+1对账补偿]`,
+  questions:[
+    "结合 CAP 与 BASE 理论，说明为什么该分布式系统不能全局使用 XA（2PC）强一致事务。",
+    "对比 2PC、TCC、本地消息表（Outbox）与 Saga 四种分布式事务方案的适用场景与代价。",
+    "针对上述四步业务链路，设计一套「分级一致性」落地方案，并说明异常兜底机制。"
+  ],
+  frame:`<ul>
+<li><b>分级一致性核心思想</b>：架构师从不全局追求最强一致，而是按业务影响分级付费——<b>资金/库存</b>用强一致或可控柔性事务（TCC/事务消息），<b>通知/积分/报表</b>用最终一致（本地消息表 + 幂等 + 对账）。</li>
+<li><b>四方案一句话速记</b>：2PC=数据库层强一致但同步阻塞；TCC=业务层 Try 预留资源、性能好但侵入重（需防空回滚/悬挂/幂等）；本地消息表=业务与消息同库同事务、审计友好；Saga=长流程正向执行 + 逆序补偿。</li>
+</ul>`,
+  answer:`<p><b>问题 1：</b>根据 CAP 定理，分布式网络分区（P）必然存在，只能在强一致（C）与高可用（A）间权衡。XA（2PC）在准备阶段持续持有各库行锁，属于<b>同步阻塞协议</b>且存在协调者单点风险，在高并发电商场景下会严重吞噬吞吐量与可用性。依据 BASE 理论（基本可用、软状态、最终一致），应按业务容忍度分级保障一致性。</p>
+<p><b>问题 2（四方案对比）：</b></p>
+<table>
+<tr><th>方案</th><th>一致性</th><th>核心优点</th><th>核心代价/坑点</th><th>适用场景</th></tr>
+<tr><td>2PC / XA</td><td>强一致</td><td>业务无侵入、协议标准</td><td>同步阻塞锁资源、吞吐极低</td><td>低并发内部核心账务</td></tr>
+<tr><td>TCC</td><td>最终一致（短窗口）</td><td>性能高、无长事务锁</td><td>业务侵入大，需处理幂等/空回滚/悬挂</td><td>高并发资金、库存预占</td></tr>
+<tr><td>本地消息表</td><td>最终一致</td><td>实现简单、无厂商锁定、易审计</td><td>消息表与业务库耦合，有短暂延迟</td><td>下单发积分、发通知、同步数据</td></tr>
+<tr><td>Saga</td><td>最终一致</td><td>适合跨多系统的长链路编排</td><td>不保证隔离性（易脏读），需手写补偿</td><td>长流程审批、月结、跨境履约</td></tr>
+</table>
+<p><b>问题 3（分级落地方案）：</b>①<b>库存扣减与支付</b>：采用 TCC（Try 冻结库存 → Confirm 实扣 / Cancel 释放）或 RocketMQ 事务消息，严防超卖与资损；②<b>积分发放</b>：采用本地消息表 + MQ 异步投递，积分服务按 <code>订单ID</code> 建唯一索引实现幂等消费；③<b>兜底闭环</b>：消费超最大重试次数进死信队列告警，辅以定时对账任务比对订单/支付/库存/积分流水，发现差异自动补偿或转人工核销。</p>`,
+  twists:[
+    {q:"变式 1：面试或案例追问「TCC 的空回滚和防悬挂是什么意思，怎么解决？」", a:"<b>空回滚</b>：Try 因网络超时未到达，协调者却直接下发 Cancel，若直接释放资源会出错 → 解法：建事务控制表，Cancel 时查不到 Try 记录则直接返回成功并记一条已回滚状态；<b>防悬挂</b>：Cancel 先执行完，迟到的 Try 才到达导致资源永久冻结 → 解法：Try 执行前先查控制表，若已存在 Cancel 记录则直接拒绝 Try。"},
+    {q:"变式 2：如果业务需要跨 5 个外部合作方（如订机票+订酒店+订租车），无法改造外部接口实现 Try/Confirm，该选哪种？", a:"选 <b>Saga 模式</b>。因为外部合作方通常只提供「下单」和「退单/取消」两个标准接口，天然对应 Saga 的正向操作与逆向补偿操作。"}
+  ],
+  aiPrompt:"请你围绕「分布式事务与分级一致性」给我出一道跨服务交易案例题（包含资金、库存、外部物流回调），让我设计方案后，重点拷问我幂等、空回滚、悬挂和异常对账这四个边界条件。"
+},
+{
+  id:"m6", pr:1, tag:"UML 高频回归", title:"面向对象建模（UML）：三类设计类、用例关系与交互决策",
+  meta:"近年未出回归概率大 · 必须拿满分",
+  scene:`某「互联网医院在线问诊平台」核心流程如下：患者登录患者 App 后，可更新个人信息、选择医生发起图文问诊（发起前必须先完成「实名身份核验」），问诊结束后可选择对本次服务进行评价；医生在问诊界面在线接诊，通过诊断控制服务调取病历并出具电子处方，同时医生可选择查看历史处方作为参考；开方完成后，系统需保存处方与诊断记录，并通知患者 App 与后台数据汇总程序；管理员负责维护药品目录、管理用户与处方审计。
+顺序图涉及 8 个对象：问诊界面、患者 App、诊断控制、医生服务、消息队列、汇总程序、患者、医生。`,
+  topo:`参与者: [患者]          [医生]              [管理员]
+用例草图:
+  [患者] ──▶ (发起问诊) ──《(1)》──▶ (实名身份核验)  [必经子流程]
+  [患者] ──▶ (结束问诊) ◀──《(2)》── (评价问诊)      [可选扩展]
+  [医生] ──▶ (在线接诊) ◀──《(3)》── (查看历史处方)  [条件可选]`,
+  questions:[
+    "将上述 8 个对象按面向对象设计的「边界类、控制类、实体类」准确归类。",
+    "判断用例草图中 (1)(2)(3) 的关系类型（include 还是 extend），并说明箭头指向规则。",
+    "医生开具电子处方后，系统通知「患者 App」与「汇总程序」应采用同步调用还是消息队列？并列出开方后的 3 项核心后台操作。"
+  ],
+  frame:`<ul>
+<li><b>三类设计类秒分口诀</b>：<b>界面/接口是边界</b>（窗口、App、协议、报表）；<b>业务协调是控制</b>（Controller、Service、队列、调度器，常为动名词）；<b>持久数据是实体</b>（用户、患者、医生、订单，常为领域名词）。</li>
+<li><b>include vs extend 箭头防反铁律</b>：
+  <ul>
+  <li><code>&lt;&lt;include&gt;&gt;</code>（包含=必发生公共子流程）：箭头由<b>基础用例 → 被包含的公共用例</b>；</li>
+  <li><code>&lt;&lt;extend&gt;&gt;</code>（扩展=可选/异常分支）：箭头由<b>扩展用例 → 基础用例</b>（记住：扩展反指向基础！）。</li>
+  </ul>
+</li>
+<li><b>类图六大关系强弱序</b>：泛化 = 实现 &gt; 组合（同生死） &gt; 聚合（可分离） &gt; 关联 &gt; 依赖。</li>
+</ul>`,
+  answer:`<p><b>问题 1（三类归类）：</b><br>
+• <b>边界类</b>：问诊界面、患者 App（系统与外界交互的入口）；<br>
+• <b>控制类</b>：诊断控制、医生服务、消息队列、汇总程序（负责流程编排、业务处理与消息流转）；<br>
+• <b>实体类</b>：患者、医生（需持久存储的核心领域数据对象）。</p>
+<p><b>问题 2（用例关系）：</b>(1) <b>include（包含）</b>，因为实名核验是发起问诊必经步骤，箭头从「发起问诊」指向「实名身份核验」；(2)(3) 均为 <b>extend（扩展）</b>，因为评价与查看历史处方均为可选动作，箭头从扩展用例指向基础用例。</p>
+<p><b>问题 3：推荐消息队列（MQ）异步通知。</b>患者 App 推送与后台数据汇总相互独立，若同步调用，任一方超时或故障都会阻塞医生开方主流程；MQ 可实现异步解耦、失败重试与高峰削峰。<br><b>开方后核心操作：</b>①持久化保存电子处方记录；②保存完整诊断记录（关联患者、医生、处方与医嘱）；③触发通知——推送就诊结果给患者 App，同时向 MQ 发布「诊断完成」事件供汇总程序异步消费统计。</p>`,
+  twists:[
+    {q:"变式 1：如果在类图中看到「医院部门」与「医生」，以及「问诊单」与「处方明细」，分别属于聚合还是组合？", a:"「医院部门—医生」是<b>聚合</b>（空心菱形，医生离职或调科仍独立存在，生命周期不同）；「问诊单—处方明细」是<b>组合</b>（实心菱形，明细依赖问诊单存在，同生共死）。"},
+    {q:"变式 2：用例图中，系统定时任务（如每天凌晨 2 点自动对账）的参与者是谁？", a:"参与者不仅可以是人，还可以是<b>外部系统、硬件设备或系统时钟（Time）</b>，定时对账的参与者应标为「系统时钟」。"}
+  ],
+  aiPrompt:"请给我出一道完整的 UML 面向对象案例分析题（涵盖用例图关系纠错、边界/控制/实体类划分以及类图组合/聚合/依赖辨析），先不要给答案，等我提交后逐项点评。"
+},
+{
+  id:"m7", pr:2, tag:"结构化分析经典", title:"数据流图（DFD）找茬与结构化语言加工逻辑",
+  meta:"送分题型 · 掌握平衡原则即可稳拿",
+  scene:`某「无人值守智能停车场管理系统」业务说明如下：
+车辆驶入入口时，车牌识别模块（P1）识别车牌号并向道闸控制模块（P5）发送开闸请求；道闸正常开启后，P5 将车牌号与入场时间写入停车记录表（D1），并更新基础信息表（D3）中的空余车位数；若道闸故障，则向管理人员（E4）发送异常告警。
+车辆出场时，计费模块（P3）读取 D1 的入场时间与 D3 的计费规则计算停车费；若是会员车主（E2），P3 直接从会员信息表（D2）扣款并更新余额；否则调用第三方支付系统（E3）完成缴费。缴费成功后通知 P5 抬杆放行并更新停车状态与空余车位。`,
+  topo:`顶层图边界:
+  外部实体: E1 车辆 | E2 车主 | E3 支付系统 | E4 管理人员 | E5 道闸硬件
+  数据存储: D1 停车记录表 | D2 会员信息表 | D3 基础信息表(含计费规则/空余车位)
+  关键加工: P1 车牌识别 | P3 计费 | P5 道闸控制`,
+  questions:[
+    "在审查 0 层 DFD 时，发现以下 4 处缺失数据流，请补全其起点与终点：①计费规则信息；②道闸控制请求；③更新车位信息；④更新会员余额。",
+    "DFD 审查常考「三类加工错误」与「父子图平衡原则」，请列出具体判定标准。",
+    "用「结构化语言」编写加工 P5（道闸控制）的处理逻辑。"
+  ],
+  frame:`<ul>
+<li><b>DFD 补流万能找法</b>：把题干的<b>每一个动词短语</b>映射到图中——主语/来源=起点，宾语/去向=终点；外部实体之间、数据存储之间<b>绝对不能直接连线</b>，必须经过「加工（圆圈）」。</li>
+<li><b>DFD 找茬口诀</b>：父图子图必须<b>数量与方向平衡</b>；加工三错=<b>黑洞</b>（只有入没有出）、<b>奇迹</b>（只有出没有入）、<b>灰洞</b>（输入不足以产生输出）。</li>
+<li><b>结构化语言写法</b>：只用顺序 + <code>IF / ELSEIF / ENDIF</code> + <code>WHILE</code> 三种结构，变量名直接抄题干名词，不要写具体编程语言语法。</li>
+</ul>`,
+  answer:`<p><b>问题 1（补全 4 条数据流）：</b><br>
+① 计费规则信息：<b>D3（基础信息表）→ P3（计费）</b><br>
+② 道闸控制请求：<b>P1（车牌识别）→ P5（道闸控制）</b><br>
+③ 更新车位信息：<b>P5（道闸控制）→ D3（基础信息表）</b><br>
+④ 更新会员余额：<b>P3（计费）→ D2（会员信息表）</b></p>
+<p><b>问题 2（DFD 审查规则）：</b>①<b>父图与子图平衡</b>：子图边界的输入/输出数据流在数量、名称和方向上必须与父图对应加工完全一致；②<b>加工三错</b>：黑洞（仅有输入无输出）、奇迹（仅有输出无输入）、灰洞（输入数据不足以推导出输出数据）。</p>
+<p><b>问题 3（P5 结构化语言）：</b></p>
+<pre class="topo">IF 道闸执行状态正常 THEN
+    IF 车辆入场 THEN
+        将车牌号与入场时间写入 D1(停车记录表);
+        减少 D3(基础信息表) 中的空余车位数;
+    ELSEIF 车辆出场 THEN
+        更新 D1(停车记录表) 中的出场时间与停车状态;
+        增加 D3(基础信息表) 中的空余车位数;
+    ENDIF
+ELSE
+    向 E4(管理人员) 发送道闸异常告警;
+ENDIF</pre>`,
+  twists:[
+    {q:"变式 1：如果在图里看到「E2 车主直接向 D2 会员信息表连了一条线『充值』」，错在哪里？怎么改？", a:"违反了<b>外部实体不能直接读写数据存储</b>的原则。必须经过一个加工节点（如「P4 会员充值管理」）：<code>E2 → P4 → D2</code>。"},
+    {q:"变式 2：如果父图有一个组合数据流「订单详情」进入 P2，子图将其拆成了「商品清单」和「收货地址」两条流，这算不平衡吗？", a:"<b>不算错误</b>，只要在<b>数据字典</b>中明确定义了 <code>订单详情 = 商品清单 + 收货地址</code>，即满足数据流分解一致性，符合平衡原则。"}
+  ],
+  aiPrompt:"请给我出一道带 4 处故意埋雷（包含黑洞/奇迹/实体直连存储/父子不平衡）的 DFD 案例找茬题，让我把错误全部挑出来并改正，然后帮我评分。"
+},
+{
+  id:"m8", pr:3, tag:"云原生 & 嵌入式备选", title:"治理与硬件权衡：ServiceMesh vs ESB 与嵌入式 OS/芯片选型",
+  meta:"选做题防身 · 表格对比 + 量化权衡",
+  scene:`<b>场景 A（云原生演进）：</b>某传统企业早期用 ESB（企业服务总线）集成 10 个内部核心系统；转型电商云平台后拆分出 120 个微服务，服务间调用链路复杂，ESB 成为单点瓶颈且难以支撑弹性伸缩，团队计划迁移至 Service Mesh（服务网格）。<br>
+<b>场景 B（智能门禁选型）：</b>某硬件团队设计人脸识别智能门禁，要求开锁响应 &lt; 1 秒、支持远程联网升级与日志审计、单台硬件 BOM 预算受控。候选芯片如下：
+• P1：30帧/秒，采集 20ms，80元，5W；• P2：15帧/秒，采集 35ms，45元，3W；
+• P3：25帧/秒，采集 25ms，60元，4W；• P4：10帧/秒，采集 40ms，35元，2.5W。`,
+  topo:`[场景 A] ESB(中心化重量级总线) ──演进──▶ Service Mesh(去中心化 Sidecar 代理)
+[场景 B] 芯片与 OS 权衡矩阵: 功能需求 × 实时性(<1s) × 成本(元) × 功耗(W)`,
+  questions:[
+    "从实现原理、治理方式、调用方式与适用场景四个维度对比 Service Mesh 与 ESB。",
+    "在智能门禁场景中，操作系统应选 RTOS 还是嵌入式 Linux？请对比两者核心差异并给出理由。",
+    "综合性能、成本与功耗，在 P1~P4 中推荐一款芯片并说明淘汰其余三款的理由。"
+  ],
+  frame:`<ul>
+<li><b>ServiceMesh vs ESB 核心对比</b>：ESB 是<b>中心化重量级中间件</b>（偏消息路由/转换，适合少量粗粒度异构系统整合）；ServiceMesh 是<b>去中心化轻量级基础设施层（Sidecar 代理）</b>，对业务代码透明，专治大规模微服务通信治理（熔断/限流/mTLS/观测）。</li>
+<li><b>嵌入式选型四维模板</b>：无论换什么硬件题，统一从<b>功能生态 + 实时性 + 成本 + 功耗</b>四个维度打分，<b>永远不要只看性能选最贵的（P1），也不要只看便宜选不达标的（P4），选“满足硬指标且综合性价比最高”的折中项（P3）</b>。</li>
+</ul>`,
+  answer:`<p><b>问题 1（Service Mesh vs ESB）：</b></p>
+<table>
+<tr><th>维度</th><th>Service Mesh（服务网格）</th><th>ESB（企业服务总线）</th></tr>
+<tr><td>实现原理</td><td>轻量级、去中心化基础设施层（Sidecar 代理）</td><td>中心化重量级中间件</td></tr>
+<tr><td>核心作用</td><td>剥离微服务间通信、熔断、限流、安全与可观测性</td><td>通过消息路由、协议转换实现异构系统集成</td></tr>
+<tr><td>调用方式</td><td>透明的分布式代理拦截，业务无侵入</td><td>需对接总线指定的调用接口与契约</td></tr>
+<tr><td>适用场景</td><td>服务众多、通信复杂、高弹性云原生微服务</td><td>整合少量内部成熟系统实现共享重用</td></tr>
+</table>
+<p><b>问题 2（选嵌入式 Linux）：</b>RTOS 硬实时高、启动毫秒级、资源占用极小，但缺乏完善内存保护与复杂网络/驱动生态；嵌入式 Linux 实时性略弱、启动较慢、资源占用较大，但<b>开源免费、网络协议栈强大、驱动生态丰富（摄像头/人脸算法库）、具备完善内存管理与文件系统（利于日志审计与 OTA 升级）</b>。智能门禁属软实时（&lt;1s 即可），选 Linux 更合适。</p>
+<p><b>问题 3（推荐 P3）：</b>P1 性能最强但价格（80元）和功耗（5W）最高，存在明显性能溢价；P2/P4 帧率低、采集慢，高并发或逆光场景有超过 1s 的体验风险；<b>P3（25帧/25ms/60元/4W）</b>性能中上稳保 &lt;1s 开锁，价格与功耗均衡，综合性价比最优。</p>`,
+  twists:[
+    {q:"变式 1：若场景 B 换成「汽车 ABS 防抱死刹车控制器（必须在 2 毫秒内响应且零容错）」，OS 还能选嵌入式 Linux 吗？", a:"<b>绝对不能</b>，必须选<b>硬实时 RTOS</b>（如 VxWorks、FreeRTOS 等）。汽车安全控制属于硬实时系统，错过截止时间会造成严重安全事故，不能容忍 Linux 调度抖动和长启动时间。"},
+    {q:"变式 2：引入 Service Mesh 后，微服务架构会多出什么新的性能与运维代价？", a:"①每个 Pod 增加 Sidecar 代理，带来<b>额外的网络转发延迟（每跳增加毫秒级）与 CPU/内存资源开销</b>；②控制面与数据面升级排障链路变长，中小团队（&lt;20 个服务）盲目上 Mesh 反而过度设计。"}
+  ],
+  aiPrompt:"请结合「云原生微服务治理（Service Mesh / API Gateway）」或「嵌入式系统架构选型」出一道综合权衡案例题，让我按多维对比表作答并点评我的选型论证是否严谨。"
+}
+];
+
+let FIL='all', Q='';
+let done={};try{done=JSON.parse(localStorage.getItem('cd-v2-done')||'{}')}catch(e){}
+function saveDone(){try{localStorage.setItem('cd-v2-done',JSON.stringify(done))}catch(e){}}
 const $=id=>document.getElementById(id);
 
-function cardOk(c){const pr=c.sec.pr;return FIL==='all'||(FIL==='pr'+pr)||(FIL==='todo'&&!done[c.id])||(FIL==='done'&&!!done[c.id])}
-function cardHit(c){if(!Q)return true;const t=(c.t+c.cue+c.a+c.sec.full).toLowerCase();return t.indexOf(Q)>=0}
+function showToast(msg){
+  const t=$('toast');t.textContent=msg;t.classList.add('show');
+  clearTimeout(window.__tt);window.__tt=setTimeout(()=>t.classList.remove('show'),2200);
+}
+function copyPrompt(id){
+  const item=CASES.find(x=>x.id===id);if(!item)return;
+  const txt=item.aiPrompt;
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(txt).then(()=>showToast('AI 追问指令已复制，直接发给你的 AI 助手即可开练')).catch(()=>fallbackCopy(txt));
+  }else fallbackCopy(txt);
+}
+function fallbackCopy(txt){
+  const ta=document.createElement('textarea');ta.value=txt;document.body.appendChild(ta);ta.select();
+  try{document.execCommand('copy');showToast('AI 追问指令已复制')}catch(e){}
+  document.body.removeChild(ta);
+}
+
+function matchFilter(c){
+  return FIL==='all'||FIL==='pr'+c.pr||(FIL==='todo'&&!done[c.id])||(FIL==='done'&&!!done[c.id]);
+}
+function matchSearch(c){
+  if(!Q)return true;
+  const hay=(c.title+c.tag+c.scene+c.frame+c.answer+c.twists.map(t=>t.q+t.a).join('')).toLowerCase();
+  return hay.indexOf(Q)>=0;
+}
 
 function render(){
-  const tabs=$('tabs');tabs.innerHTML='';
-  const mk=(id,label)=>{const b=document.createElement('button');b.textContent=label;b.className=TAB===id?'on':'';b.onclick=()=>{TAB=id;render()};tabs.appendChild(b)};
-  mk('all','全部');
-  SEC.forEach(s=>mk(s.id,s.name+' '+s.cards.length));
+  const list=CASES.filter(c=>matchFilter(c)&&matchSearch(c));
   let html='';
-  SEC.forEach(s=>{
-    if(TAB!=='all'&&TAB!==s.id)return;
-    const cards=s.cards.filter(c=>cardOk(c)&&cardHit(c));
-    if(!cards.length)return;
-    const d=s.cards.filter(c=>done[c.id]).length;
-    html+=`<h2>${s.full}<span class="hn">${s.pg} · ${s.pr===1?'必背':s.pr===2?'重点':'次重点'}</span><span class="cnt">已背 ${d}/${s.cards.length}</span></h2>`;
-    cards.forEach(c=>{
-      const isD=!!done[c.id];const pr=c.sec.pr;
-      html+=`<div class="card pr${pr}${isD?' done':''}" id="card-${c.id}">
-<h3><span class="pp">${pr===1?'必背':pr===2?'重点':'次重点'}</span>${c.t}<span class="n">${c.id.toUpperCase()}</span></h3>
-<div class="cue">${c.cue}</div>
-<div class="txt" id="tx-${c.id}">${c.a}</div>
-<div class="btns"><button onclick="tgTx('${c.id}',this)">显示答案</button><button class="${isD?'dk':''}" onclick="tg('${c.id}')">${isD?'✓ 已背':'标为已背'}</button></div>
-</div>`;
-    });
+  list.forEach((c,idx)=>{
+    const isD=!!done[c.id];
+    const twistsHtml=c.twists.map(t=>`<div class="twist-item"><div class="twist-q">🔀 ${t.q}</div><div>${t.a}</div></div>`).join('');
+    html+=`<article class="card pr${c.pr}${isD?' done':''}" id="card-${c.id}">
+      <div class="chead">
+        <span class="badge b-pr${c.pr}">${c.id.toUpperCase()} · ${c.tag}</span>
+        <h2>${c.title}</h2>
+        <span class="meta">${c.meta}</span>
+      </div>
+      <div class="scene">
+        <div class="scene-label">① 完整业务场景与约束</div>
+        <div>${c.scene.replace(/\n/g,'<br>')}</div>
+        <pre class="topo">${c.topo}</pre>
+        <ol class="qs">${c.questions.map(q=>`<li>${q}</li>`).join('')}</ol>
+      </div>
+      <div class="stage-btns">
+        <button class="sbtn" onclick="tgPanel('${c.id}','frame',this)">🧭 ② 破题框架</button>
+        <button class="sbtn" onclick="tgPanel('${c.id}','ans',this)">✅ ③ 参考作答</button>
+        <button class="sbtn" onclick="tgPanel('${c.id}','twist',this)">🔀 ④ 举一反三（${c.twists.length} 变式）</button>
+        <button class="sbtn ok${isD?' on':''}" style="margin-left:auto" onclick="tgDone('${c.id}')">${isD?'✓ 已推演通关':'标为已通关'}</button>
+      </div>
+      <div class="panel p-frame" id="p-${c.id}-frame"><div class="ptitle">🧭 破题框架与采分抓手（先想维度再下笔）</div>${c.frame}</div>
+      <div class="panel p-ans" id="p-${c.id}-ans"><div class="ptitle">✅ 参考作答（机考踩分版）</div>${c.answer}</div>
+      <div class="panel p-twist" id="p-${c.id}-twist"><div class="ptitle">🔀 举一反三 · 条件反转深挖</div>${twistsHtml}</div>
+      <div class="pro-hook">
+        <div class="ph-tx"><b>🤖 AI 追问实战演练</b><small>复制下方指令发给软考搭子 AI 私教，让考官换业务壳子对你进行条件反转拷打与逐点打分</small></div>
+        <div class="ph-acts">
+          <button class="pbtn" onclick="copyPrompt('${c.id}')">📋 复制追问指令</button>
+          <a class="pbtn fill" href="index.html#pro-upgrade">解锁完整私教 →</a>
+        </div>
+      </div>
+    </article>`;
   });
   $('body').innerHTML=html;
-  $('empty').style.display=html?'none':'block';
-  const vis=ALL.filter(c=>cardOk(c)&&cardHit(c)).length;
-  $('hitinfo').textContent=Q?('命中 '+vis+'/'+ALL.length):'';
-  updBar();
+  $('empty').style.display=list.length?'none':'block';
+  $('hitinfo').textContent=Q?(`命中 ${list.length}/${CASES.length}`):'';
+  const d=CASES.filter(c=>done[c.id]).length;
+  $('pfill').style.width=(d/CASES.length*100)+'%';
+  $('ptext').textContent=`已推演通关 ${d}/${CASES.length} 母题`;
 }
-function updBar(){
-  const d=ALL.filter(c=>done[c.id]).length;
-  $('pfill').style.width=(d/ALL.length*100)+'%';
-  $('ptext').textContent=`已背 ${d}/${ALL.length}`;
+
+function tgPanel(id,kind,btn){
+  const el=$(`p-${id}-${kind}`);
+  const on=el.classList.toggle('show');
+  btn.classList.toggle('on',on);
 }
-function tgTx(id,btn){const tx=$('tx-'+id);const on=tx.classList.toggle('show');btn.textContent=on?'收起答案':'显示答案';btn.classList.toggle('on',on)}
-function tg(id){done[id]=!done[id];if(!done[id])delete done[id];saveDone();render()}
-function resetDone(){if(confirm('清空 34 卡的已背进度？')){done={};saveDone();render()}}
+function tgDone(id){
+  done[id]=!done[id];if(!done[id])delete done[id];
+  saveDone();render();
+}
+function resetDone(){if(confirm('清空 8 大母题的通关进度？')){done={};saveDone();render()}}
+
 document.querySelectorAll('#filters [data-f]').forEach(b=>b.onclick=()=>{
   document.querySelectorAll('#filters [data-f]').forEach(x=>x.classList.remove('on'));
   b.classList.add('on');FIL=b.dataset.f;render();
@@ -300,12 +525,18 @@ document.querySelectorAll('#filters [data-f]').forEach(b=>b.onclick=()=>{
 $('search').addEventListener('input',e=>{Q=e.target.value.trim().toLowerCase();render()});
 document.addEventListener('keydown',e=>{if(e.key==='/'&&document.activeElement!==$('search')){e.preventDefault();$('search').focus()}});
 
-/* 考试倒计时（2026-10-24 开考） */
-(function(){const ex=(function(){var s=localStorage.getItem("studyhub_exam_date");if(s)return new Date(s);var n=new Date(),y=n.getFullYear(),c=[y+"-05-24",y+"-11-08",(y+1)+"-05-24"];for(var i=0;i<c.length;i++)if(new Date(c[i])>n)return new Date(c[i]);return new Date((y+1)+"-05-24")})();const ms=ex-Date.now();
- if(ms>0){const d=Math.ceil(ms/864e5);$('cdays').textContent='⏳ 距架构师考试 '+d+' 天'}
- else{$('cdays').textContent='📚 考试进行中/已结束，保持手感'}})();
-
-function fsz(n){var s=parseInt(document.documentElement.style.fontSize||"17px")+n;s=Math.min(23,Math.max(14,s));document.documentElement.style.fontSize=s+"px";try{localStorage.setItem("sp-fs",s)}catch(e){}}
+(function(){
+  const ex=(function(){
+    var s=localStorage.getItem("studyhub_exam_date");
+    if(s)return new Date(s);
+    var n=new Date(),y=n.getFullYear(),c=[y+"-05-24",y+"-11-08",(y+1)+"-05-24"];
+    for(var i=0;i<c.length;i++)if(new Date(c[i])>n)return new Date(c[i]);
+    return new Date((y+1)+"-05-24");
+  })();
+  const ms=ex-Date.now();
+  $('cdays').textContent=ms>0?('⏳ 距考试 '+Math.ceil(ms/864e5)+' 天'):'📚 考试进行中';
+})();
+function fsz(n){var s=parseInt(document.documentElement.style.fontSize||"16px")+n;s=Math.min(22,Math.max(14,s));document.documentElement.style.fontSize=s+"px";try{localStorage.setItem("sp-fs",s)}catch(e){}}
 function th(){var k=document.documentElement.classList.toggle("dark");try{localStorage.setItem("sp-th",k?"1":"0")}catch(e){}}
 try{var f=localStorage.getItem("sp-fs");if(f)document.documentElement.style.fontSize=f+"px";if(localStorage.getItem("sp-th")==="1")document.documentElement.classList.add("dark")}catch(e){}
 render();

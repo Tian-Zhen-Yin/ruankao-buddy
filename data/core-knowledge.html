@@ -54,7 +54,7 @@ footer{text-align:center;color:var(--sub);font-size:.78em;padding:18px 0}
 <body>
 <header>
   <b>📕 背诵 · 核心高频考点★5</b><span class="cd" id="cd"></span>
-  <span style="margin-left:auto;display:flex;gap:6px"><a class="hbtn" href="recite.html">← 范文背诵</a><a class="hbtn" href="sprint.html">冲刺版</a><button class="hbtn" onclick="fsz(-1)">A−</button><button class="hbtn" onclick="fsz(1)">A＋</button><button class="hbtn" onclick="th()">◐ 夜间</button></span>
+  <span style="margin-left:auto;display:flex;gap:6px;flex-wrap:wrap"><a class="hbtn" href="index.html">← 首页</a><a class="hbtn" href="recite.html">← 范文背诵</a><a class="hbtn" href="sprint.html">冲刺版</a><button class="hbtn" onclick="fsz(-1)">A−</button><button class="hbtn" onclick="fsz(1)">A＋</button><button class="hbtn" onclick="th()">◐ 夜间</button></span>
 </header>
 <nav id="nav"></nav>
 <main id="app"></main>
@@ -572,7 +572,7 @@ function render(){
       if(needRev)badges+='<span class="bdg bdg-rev">待复习·第'+ri.days+'天</span>';
       if(miss>0)badges+='<span class="bdg bdg-miss">锚点错'+miss+'次</span>';
       return '<div class="card'+(isD?" done":"")+(needRev?" review":"")+'" id="c-'+bk.id+'">'+
-        '<h3>'+(isD?"✅ ":"▫️ ")+bk.t+badges+'<span class="n">'+wc(bk.x)+'字 · p'+bk.p+'</span></h3>'+
+        '<h3>'+(isD?"✅ ":"▫️ ")+bk.t+badges+'<span class="n">'+wc(bk.x)+'字</span></h3>'+
         '<p class="cue">'+bk.c.replace(/\n/g,"<br>")+'</p>'+
         '<div class="btns">'+
           '<button onclick="showTxt(this,\''+bk.id+'\',\'full\')">全文</button>'+

@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>报名入口与机考操作指南（软考系统架构设计师）</title>
+<style>
+:root{--bg:#f5f6f8;--card:#fff;--ink:#222;--sub:#64748b;--line:#e3e5e9;--acc:#2563eb;--ok:#16a34a;--amber:#d97706;--bad:#dc2626}
+html.dark{--bg:#111418;--card:#1b1f24;--ink:#d8dce1;--sub:#8a919a;--line:#2a2f36;--acc:#60a5fa;--ok:#34d399;--amber:#fbbf24;--bad:#f87171}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif;padding-bottom:46px}
+header{position:sticky;top:0;z-index:9;background:var(--card);border-bottom:1px solid var(--line);padding:8px 12px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+header b{font-size:1.05em}
+.cd{font-size:.82em;color:var(--sub)}
+.hbtn{background:var(--bg);border:1px solid var(--line);color:var(--ink);border-radius:8px;padding:3px 9px;font-size:.85em;text-decoration:none;cursor:pointer}
+.hbtn:hover{border-color:var(--acc)}
+#cdays{font-weight:700;color:var(--bad);font-size:.9em}
+main{padding:0 12px;max-width:920px;margin:0 auto}
+.bar{height:8px;background:var(--line);border-radius:6px;margin:12px 0 4px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--ok);width:0;transition:width .3s}
+.pt{font-size:.85em;color:var(--sub);display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.notice{background:color-mix(in srgb,var(--acc) 8%,transparent);border:1px solid color-mix(in srgb,var(--acc) 40%,transparent);border-radius:10px;padding:10px 12px;font-size:.9em;margin:10px 0}
+.portal-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:10px 0}
+.portal-card{display:flex;flex-direction:column;gap:4px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;text-decoration:none;color:var(--ink);transition:border-color .15s,transform .15s}
+.portal-card:hover{border-color:var(--acc);transform:translateY(-1px)}
+.portal-card .ptit{font-weight:700;font-size:.96em;color:var(--acc);display:flex;justify-content:space-between;align-items:center}
+.portal-card .pdesc{font-size:.82em;color:var(--sub);line-height:1.5}
+details.sec{background:var(--card);border:1px solid var(--line);border-radius:12px;margin:10px 0;overflow:hidden}
+details.sec summary{cursor:pointer;padding:10px 14px;font-weight:700;font-size:1em;display:flex;align-items:center;gap:8px;flex-wrap:wrap;list-style:none}
+details.sec summary::-webkit-details-marker{display:none}
+details.sec summary .ck{margin-left:auto;font-size:.8em;color:var(--sub);white-space:nowrap}
+details.sec[open] summary{border-bottom:1px solid var(--line)}
+.body{padding:12px 14px}
+h4{margin:14px 0 6px;font-size:.95em;color:var(--acc)}
+h4:first-child{margin-top:2px}
+ul,ol{margin:4px 0;padding-left:20px}
+li{margin:3px 0}
+table{border-collapse:collapse;width:100%;font-size:.86em;margin:8px 0}
+td,th{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+th{background:var(--bg)}
+b.k{color:var(--bad)}
+.tag{display:inline-block;font-size:.72em;border-radius:5px;padding:0 6px;font-weight:700;white-space:nowrap}
+.tg1{background:#fee2e2;color:#b91c1c}.tg2{background:#fef3c7;color:#b45309}.tg3{background:#dbeafe;color:#1d4ed8}.tg4{background:#dcfce7;color:#15803d}
+html.dark .tg1{background:#450a0a;color:#fca5a5}html.dark .tg2{background:#451a03;color:#fcd34d}html.dark .tg3{background:#172554;color:#93c5fd}html.dark .tg4{background:#052e16;color:#86efac}
+.kbd{font-family:Consolas,Menlo,monospace;background:var(--bg);border:1px solid var(--line);border-radius:5px;padding:0 5px;font-size:.86em}
+.checker{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px;margin-top:8px}
+.checker textarea{width:100%;min-height:84px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);padding:8px 10px;font:inherit;font-size:.9em;resize:vertical}
+.cnt-row{display:flex;justify-content:space-between;align-items:center;font-size:.82em;margin:4px 0 8px;color:var(--sub)}
+.cnt-bad{color:var(--bad);font-weight:700}
+.cnt-ok{color:var(--ok);font-weight:700}
+footer{position:fixed;bottom:0;left:0;right:0;background:var(--card);border-top:1px solid var(--line);font-size:.72em;color:var(--sub);padding:5px 12px;text-align:center}
+@media print{header,footer,.bar,.pt,.notice,.checker{display:none}details.sec{page-break-inside:avoid}}
+</style>
+</head>
+<body>
+<header>
+  <b>🧭 报名入口与机考操作指南</b><span class="cd">软考系统架构设计师 · 考务与机考实战</span>
+  <span id="cdays"></span>
+  <span style="margin-left:auto;display:flex;gap:6px;flex-wrap:wrap">
+    <a class="hbtn" href="index.html">← 返回首页</a>
+    <a class="hbtn" href="final-hour.html">考前一小时</a>
+    <a class="hbtn" href="sprint.html">论文冲刺</a>
+    <button class="hbtn" onclick="fsz(-1)">A−</button><button class="hbtn" onclick="fsz(1)">A＋</button><button class="hbtn" onclick="th()">◐ 夜间</button>
+    <button class="hbtn" onclick="window.print()">🖨 打印</button>
+  </span>
+</header>
+
+<main>
+<div class="bar"><i id="pfill"></i></div>
+<div class="pt"><span id="ptext">已核对 0/5 项</span><span>覆盖官网入口、属地报名、连考规则、机考绘图与硬限预检</span></div>
+
+<div class="notice">
+  📌 <b>唯一官方主站</b>：所有报名、缴费、准考证打印、模拟练习、成绩查询均以 <a href="https://www.ruankao.org.cn/" target="_blank" rel="noopener" style="color:var(--acc);font-weight:700">中国计算机技术职业资格网 (www.ruankao.org.cn)</a> 为准，切勿轻信非官方代报名链接。
+</div>
+
+<div class="portal-grid">
+  <a class="portal-card" href="https://www.ruankao.org.cn/" target="_blank" rel="noopener">
+    <span class="ptit">🏛️ 软考办官网首页 <span>↗</span></span>
+    <span class="pdesc">查看全国考务通知、考试大纲、各地报名时间与模拟练习入口</span>
+  </a>
+  <a class="portal-card" href="https://bm.ruankao.org.cn/sign/in" target="_blank" rel="noopener">
+    <span class="ptit">📝 网上报名 / 查分系统 <span>↗</span></span>
+    <span class="pdesc">统一登录入口：报名填报、缴费确认、准考证打印、成绩查询</span>
+  </a>
+  <a class="portal-card" href="https://www.ruankao.org.cn/" target="_blank" rel="noopener">
+    <span class="ptit">💻 机考模拟练习平台 <span>↗</span></span>
+    <span class="pdesc">考前约 2 周于官网【服务园地 → 模拟练习】开放下载（仅限已报名考生）</span>
+  </a>
+  <a class="portal-card" href="https://www.cpta.com.cn/" target="_blank" rel="noopener">
+    <span class="ptit">🎓 证书查询验证（人事考试网） <span>↗</span></span>
+    <span class="pdesc">电子证书下载与全国专业技术人员职业资格证书真伪查验</span>
+  </a>
+</div>
+
+<details class="sec" open id="s1"><summary>① 报名流程、属地审核与时间节点 <span class="tag tg3">考务必看</span><span class="ck"><label><input type="checkbox" data-ck="s1"> 已核对</label></span></summary>
+<div class="body">
+  <h4>1. 考期与核心时间线（系统架构设计师一年两次：5 月 / 11 月）</h4>
+  <table>
+    <tr><th>阶段</th><th>常规时间窗口</th><th>关键注意事项</th></tr>
+    <tr><td><b>各省简章发布</b></td><td>上半年 2–3 月 / 下半年 8–9 月</td><td>各省报名起止时间不同（通常仅开放 5–10 天），<b>无补报名</b>，务必提前设日历提醒</td></tr>
+    <tr><td><b>网上报名与审核</b></td><td>简章发布后按省开放</td><td>在官网报名系统选择报考省市，上传白底证件照（需使用官网或微信自带审核工具处理）</td></tr>
+    <tr><td><b>网上缴费</b></td><td>审核通过后 24–48 小时内</td><td>缴费成功才算报名完成；部分省市考后需自行下载电子发票</td></tr>
+    <tr><td><b>模拟练习开放</b></td><td>考前约 2 周</td><td>电脑端登录官网下载《模拟作答系统》，提前熟悉机考绘图与论文框</td></tr>
+    <tr><td><b>准考证打印</b></td><td>考前 1 周左右</td><td>核对考点地址、批次时间与考场规则，建议多打印 1 份备用</td></tr>
+    <tr><td><b>成绩公布与合格线</b></td><td>考后 45–60 天内</td><td>三科满分均为 75 分，实行<b>相对固定合格标准（45 分）</b>；非滚动管理，须一次全部通过</td></tr>
+  </table>
+
+  <h4>2. 属地化报考审核常见材料（按报考省市要求二选一或组合）</h4>
+  <ul>
+    <li><b>工作地 / 居住地报考</b>：本地社保缴费记录、居住证或工作证明（部分省份如北京、上海、广东等对非户籍考生核验较严）。</li>
+    <li><b>户籍地报考</b>：户口本或身份证地址证明；<b>在校生</b>通常需提供学信网学籍在线验证报告或学生证。</li>
+    <li><b class="k">免试/跨级提示</b>：软考不设学历、资历与专业限制，可直接报考高级「系统架构设计师」，但必须一次性通过全部三科。</li>
+  </ul>
+</div></details>
+
+<details class="sec" open id="s2"><summary>② 机考连考规则与考场时间分配 <span class="tag tg1">2023 下半年起全面机考</span><span class="ck"><label><input type="checkbox" data-ck="s2"> 已核对</label></span></summary>
+<div class="body">
+  <table>
+    <tr><th>考试场次</th><th>科目组合</th><th>时长与交卷规则</th><th>实战时间建议</th></tr>
+    <tr>
+      <td><b>第一场（连考）</b></td>
+      <td>综合知识（75 道单选）<br>+ 案例分析（5 选 3）</td>
+      <td><b>总时长 240 分钟</b>。<br>综合知识最长 150 分钟（开考 120 分钟后可提前交卷进入案例）；<b class="k">综合知识节余时间可顺延给案例分析</b></td>
+      <td>综合控制在 <b>90–110 分钟</b>内交卷，把省下的 40–60 分钟留给案例画图与文字作答</td>
+    </tr>
+    <tr>
+      <td><b>第二场</b></td>
+      <td>论文（4 选 1）</td>
+      <td><b>总时长 120 分钟</b>（开考 60 分钟后可交卷）</td>
+      <td>审题+列提纲 15' → 正文 75' → 摘要 15' → 检查字数与错别字 15'</td>
+    </tr>
+  </table>
+  <ul>
+    <li><b>进场必备</b>：纸质准考证 + 有效期内的居民身份证原件（电子身份证通常不认可，请提前确认当地通知）。</li>
+    <li><b>考场用品</b>：严禁自带草稿纸、计算器与电子设备；考场统一发放草稿纸并在考后回收，系统内提供计算器与记事本。</li>
+    <li><b>多批次提醒</b>：部分考区实行分批次机考，同一科目不同批次试题不同，请严格按准考证上的具体日期与场次赴考。</li>
+  </ul>
+</div></details>
+
+<details class="sec" open id="s3"><summary>③ 机考系统操作与画图避坑指南 <span class="tag tg2">提速关键</span><span class="ck"><label><input type="checkbox" data-ck="s3"> 已核对</label></span></summary>
+<div class="body">
+  <h4>1. 通用界面与快捷键技巧</h4>
+  <ul>
+    <li><b>试题标记（标疑）</b>：选择题拿不准时点击「标记」，最后通过左侧题号面板一眼定位未做/存疑题，切勿在单题死磕超时。</li>
+    <li><b>题干高亮</b>：案例分析与论文题干支持鼠标选中文字后点击高亮标记，建议先把「第 2 问限制条件」和「系统指标」标黄。</li>
+    <li><b>内置辅助工具</b>：支持科学计算器（算吞吐量/可靠性/位示图）、记事本（可临时打论文提纲）、上下标按钮（用于 $O(n^2)$、$2^{10}$ 等表达式）。</li>
+    <li><b>输入法切换</b>：熟练使用 <span class="kbd">Ctrl</span>+<span class="kbd">Space</span> 或 <span class="kbd">Shift</span> 切换中英文；写英文缩略语（如 ATAM、QPS、Redis）和标点前注意状态。</li>
+  </ul>
+
+  <h4>2. 案例分析：选做题与机考绘图避坑</h4>
+  <ul>
+    <li><b>选做题切换</b>：5 道案例中第 1 题通常必答，其余 4 选 2（以当场试卷说明为准）。若中途换选其他题，<b>务必确认已取消原选做题或正确切换选中状态</b>，避免无效作答。</li>
+    <li><b>绘图工具实操</b>：机考内置绘图板支持单/双代号网络图、UML 类图、时序图、ER 图及表格。
+      <ol>
+        <li><b>先在草稿纸画好草图</b>：绘图弹窗可能会遮挡部分题干，边看题边拖拽极耗时间。</li>
+        <li><b>选中左侧元件 → 画布单击/拖拽 → 双击编辑文字</b>；连线时注意吸附锚点，避免移动节点后线条错位。</li>
+        <li><b>图片型表格填空</b>：若题目给出的是图片表格需要填字，可新建「文本框」输入内容并拖动对齐到对应单元格。</li>
+      </ol>
+    </li>
+    <li><b>同页复制粘贴</b>：自己在答题框内输入的文字、特殊符号或图形通常可在同一页面内 <span class="kbd">Ctrl</span>+<span class="kbd">C</span> / <span class="kbd">Ctrl</span>+<span class="kbd">V</span>，但外部剪贴板会被隔离。</li>
+  </ul>
+</div></details>
+
+<details class="sec" open id="s4"><summary>④ 论文输入框硬限规则与在线预检器 <span class="tag tg1">防截断保命</span><span class="ck"><label><input type="checkbox" data-ck="s4"> 已核对</label></span></summary>
+<div class="body">
+  <ul>
+    <li><b>硬字数红线</b>：机考论文分为「摘要」和「正文」两个独立文本框（以当场系统提示为准，常规为<b>摘要 ≤ 300 字符</b>、<b>正文 ≤ 2500 字符</b>）。字符数包含汉字、英文字母、数字与标点符号，超限将无法继续输入或被截断。</li>
+    <li><b>排版规范</b>：纯文本输入框不支持 Markdown（<code>**加粗**</code>、<code># 标题</code>）或富文本；请用「一、」「（一）」「1.」配合空行分段，每段开头可空两格或顶格留空行。</li>
+    <li><b>撰写顺序</b>：先在正文框完成全文（或先在内置记事本列提纲），最后再提炼摘要，确保摘要中提到的技术方案与指标和正文完全一致。</li>
+  </ul>
+
+  <div class="checker">
+    <div style="font-weight:700;font-size:.92em;margin-bottom:6px">🧪 机考论文字符数预检器（本地实时计算，不上传任何数据）</div>
+    <label for="abs-in" style="font-size:.82em;font-weight:700">摘要草稿（建议控制在 240–295 字符，红线 300）：</label>
+    <textarea id="abs-in" placeholder="在此粘贴摘要草稿，实时检测是否触发 300 字符硬限..."></textarea>
+    <div class="cnt-row"><span id="abs-cnt" class="cnt-ok">0 / 300 字符</span><span>含标点、空格与英文字符</span></div>
+
+    <label for="body-in" style="font-size:.82em;font-weight:700">正文草稿（建议控制在 2100–2450 字符，红线 2500）：</label>
+    <textarea id="body-in" style="min-height:120px" placeholder="在此粘贴正文草稿，实时检测是否触发 2500 字符硬限..."></textarea>
+    <div class="cnt-row"><span id="body-cnt" class="cnt-ok">0 / 2500 字符</span><span>建议预留 50–100 字符余量</span></div>
+  </div>
+</div></details>
+
+<details class="sec" open id="s5"><summary>⑤ 考场突发状况与应急处理清单 <span class="tag tg4">安心兜底</span><span class="ck"><label><input type="checkbox" data-ck="s5"> 已核对</label></span></summary>
+<div class="body">
+  <ul>
+    <li><b>电脑卡顿 / 黑屏 / 死机 / 断网</b>：<b>绝对不要自己强行关机或拔插电源！</b>第一时间举手示意监考老师，机考系统会每隔数十秒自动保存作答内容，切换备用机或重启后可恢复数据，并由考场按规定登记补足耽误的作答时间。</li>
+    <li><b>输入法异常或缺字</b>：立即举手请技术保障人员协助切换系统自带输入法，切勿自行修改系统设置。</li>
+    <li><b>交卷卡顿</b>：点击交卷后耐心等待系统弹出「交卷成功」提示并经监考确认再离座；连考场次第一科交卷后会自动跳转第二科，注意屏幕倒计时变化。</li>
+  </ul>
+</div></details>
+</main>
+
+<footer>软考搭子开源备考手册 · 考务信息请以中国计算机技术职业资格网及当地软考办最新公告为准 · 进度 localStorage(eg-done)</footer>
+
+<script>
+const CKS=['s1','s2','s3','s4','s5'];
+let done={};try{done=JSON.parse(localStorage.getItem('eg-done')||'{}')}catch(e){}
+function upd(){
+  const n=CKS.filter(k=>done[k]).length;
+  document.getElementById('pfill').style.width=(n/CKS.length*100)+'%';
+  document.getElementById('ptext').textContent='已核对 '+n+'/'+CKS.length+' 项';
+}
+document.querySelectorAll('[data-ck]').forEach(cb=>{
+  cb.checked=!!done[cb.dataset.ck];
+  cb.addEventListener('change',()=>{
+    done[cb.dataset.ck]=cb.checked;
+    if(!cb.checked)delete done[cb.dataset.ck];
+    try{localStorage.setItem('eg-done',JSON.stringify(done))}catch(e){}
+    upd();
+  });
+});
+upd();
+
+function bindCounter(inputId,labelId,limit){
+  var el=document.getElementById(inputId),lab=document.getElementById(labelId);
+  function calc(){
+    var len=el.value.replace(/\r\n/g,'\n').length;
+    lab.textContent=len+' / '+limit+' 字符'+(len>limit?'（已超限 +'+(len-limit)+'！）':'');
+    lab.className=len>limit?'cnt-bad':'cnt-ok';
+  }
+  el.addEventListener('input',calc);
+}
+bindCounter('abs-in','abs-cnt',300);
+bindCounter('body-in','body-cnt',2500);
+
+(function(){
+  const ex=(function(){
+    var s=localStorage.getItem("studyhub_exam_date");
+    if(s)return new Date(s);
+    var n=new Date(),y=n.getFullYear(),c=[y+"-05-24",y+"-11-08",(y+1)+"-05-24"];
+    for(var i=0;i<c.length;i++)if(new Date(c[i])>n)return new Date(c[i]);
+    return new Date((y+1)+"-05-24");
+  })();
+  const ms=ex-Date.now();
+  document.getElementById('cdays').textContent=ms>0?('⏳ 距考试 '+Math.ceil(ms/864e5)+' 天'):'📖 考试进行中';
+})();
+function fsz(n){var s=parseInt(document.documentElement.style.fontSize||"16px")+n;s=Math.min(23,Math.max(14,s));document.documentElement.style.fontSize=s+"px";try{localStorage.setItem("sp-fs",s)}catch(e){}}
+function th(){var k=document.documentElement.classList.toggle("dark");try{localStorage.setItem("sp-th",k?"1":"0")}catch(e){}}
+try{var f=localStorage.getItem("sp-fs");if(f)document.documentElement.style.fontSize=f+"px";if(localStorage.getItem("sp-th")==="1")document.documentElement.classList.add("dark")}catch(e){}
+</script>
+</body>
+</html>

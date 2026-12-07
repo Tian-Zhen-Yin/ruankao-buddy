@@ -37,6 +37,8 @@ async function renderPage() {
       case "simulation":await renderSimulation(c); break;
       case "mcq-insight": await renderMcqInsight(c); break;
       case "case-study": await renderCaseStudy(c); break;
+      case "case-mindmap": await renderCaseMindmap(c); break;
+      case "case-drills": await renderCaseDrills(c); break;
       case "essay-insight": await renderEssayInsight(c); break;
       case "essay-library": await renderEssayLibrary(c); break;
       case "memory-palace": await renderMemoryPalace(c); break;
@@ -546,7 +548,7 @@ async function renderQuiz(c) {
         '<div id="priority-panel" style="margin-top:14px;padding:12px;border:1px solid var(--border-2);border-radius:8px;background:var(--bg-1)"><div style="font-size:14px;font-weight:600;margin-bottom:8px;display:flex;align-items:center;justify-content:space-between"><span style="display:inline-flex;align-items:center;gap:6px">' + iconHtml("target", 16, "color:var(--primary-6)") + ' 复习优先级 TOP 5</span><button type="button" class="ui-btn ui-btn-sm" onclick="loadPriorityList()">刷新</button></div><div id="priority-list" style="font-size:13px;color:var(--text-2)">加载中...</div></div><div id="weak-kp-panel" style="margin-top:10px;padding:12px;border:1px solid var(--border-2);border-radius:8px;background:var(--bg-1)"><div style="font-size:14px;font-weight:600;margin-bottom:8px;display:flex;align-items:center;justify-content:space-between"><span style="display:inline-flex;align-items:center;gap:6px">' + iconHtml("puzzle", 16, "color:var(--primary-6)") + ' 薄弱考点 TOP 5</span><button type="button" class="ui-btn ui-btn-sm" onclick="loadWeakKpList()">刷新</button></div><div id="weak-kp-list" style="font-size:13px;color:var(--text-2)">加载中...</div></div></div></div>' +
       '<div class="content-card" id="quiz-question-card" style="display:none"><div class="content-card-header"><h2 class="content-card-title" id="quiz-q-num">第 1 题</h2><span class="text-muted" id="quiz-q-source"></span><span id="quiz-q-history"></span><span id="quiz-flag-area" style="margin-left:auto"></span><span id="quiz-timer" style="display:none;font-size:14px;font-weight:700;padding:2px 10px;border-radius:6px;background:var(--danger-2);color:var(--danger-6)">30s</span></div><div class="content-card-body"><div id="quiz-flag-panel" style="display:none;margin-bottom:14px;padding:12px;border:1px solid var(--danger-3);border-radius:8px;background:var(--danger-1)"></div><div id="quiz-q-image" class="quiz-stem-image"></div><div style="font-size:16px;line-height:1.7;margin-bottom:20px" id="quiz-q-stem"></div><div id="quiz-options" style="display:flex;flex-direction:column;gap:10px"></div><div id="quiz-feedback" style="display:none;margin-top:16px;padding:14px;border-radius:8px"></div><div style="margin-top:16px;display:flex;gap:10px"><button type="button" id="quiz-next-btn" class="ui-btn ui-btn-primary" style="display:none" onclick="nextQuestion()">下一题</button><button type="button" id="quiz-finish-btn" class="ui-btn" style="display:none;background:var(--success-6);color:#fff;border-color:var(--success-6);font-weight:600" onclick="finishQuiz()">完成练习</button></div></div></div>' +
     '</div>' +
-    '<div class="content-card quiz-sidebar-right" style="max-height:calc(100vh - 180px);overflow-y:auto"><div class="content-card-header"><h2 class="content-card-title">答题卡</h2><span class="text-muted" id="quiz-sheet-progress" style="font-size:12px"></span></div><div class="content-card-body"><div style="display:grid;grid-template-columns:repeat(5,1fr);gap:6px" id="quiz-sheet-grid"></div><div id="quiz-sheet-legend" style="margin-top:12px;display:flex;flex-wrap:wrap;gap:10px;font-size:12px;color:var(--text-2)"><div style="display:flex;align-items:center;gap:6px"><span style="display:inline-block;width:12px;height:12px;border-radius:3px;background:var(--success-2);border:1.5px solid var(--success-5)"></span><span>已答对</span></div><div style="display:flex;align-items:center;gap:6px"><span style="display:inline-block;width:12px;height:12px;border-radius:3px;background:var(--danger-2);border:1.5px solid var(--danger-5)"></span><span>已答错</span></div><div style="display:flex;align-items:center;gap:6px"><span style="display:inline-block;width:12px;height:12px;border-radius:3px;background:var(--bg-card);border:1.5px solid var(--border-2)"></span><span>未作答</span></div></div></div></div>' +
+    '<div class="content-card quiz-sidebar-right" style="max-height:calc(100vh - 180px);overflow-y:auto"><div class="content-card-header"><h2 class="content-card-title">答题卡</h2><span class="text-muted" id="quiz-sheet-progress" style="font-size:12px"></span></div><div class="content-card-body"><div style="display:grid;grid-template-columns:repeat(auto-fill,36px);gap:8px" id="quiz-sheet-grid"></div><div id="quiz-sheet-legend" style="margin-top:12px;display:flex;flex-wrap:wrap;gap:10px;font-size:12px;color:var(--text-2)"><div style="display:flex;align-items:center;gap:6px"><span style="display:inline-block;width:12px;height:12px;border-radius:3px;background:var(--success-2);border:1.5px solid var(--success-5)"></span><span>已答对</span></div><div style="display:flex;align-items:center;gap:6px"><span style="display:inline-block;width:12px;height:12px;border-radius:3px;background:var(--danger-2);border:1.5px solid var(--danger-5)"></span><span>已答错</span></div><div style="display:flex;align-items:center;gap:6px"><span style="display:inline-block;width:12px;height:12px;border-radius:3px;background:var(--bg-card);border:1.5px solid var(--border-2)"></span><span>未作答</span></div></div></div></div>' +
     '</div>';
   selectQuizMode("smart");
   renderQuizTerritories(territories, domains);
@@ -555,22 +557,96 @@ async function renderQuiz(c) {
   loadWeakKpList();
 }
 
-/* ===== 独立科目页：案例分析备考 (#case-study) ===== */
+/* ===== 独立科目页：案例分析备考 (#case-study / #case-mindmap / #case-drills) ===== */
+var CASE_HUB_TABS = [
+  { page: "case-study", label: "考频洞察与实战" },
+  { page: "case-mindmap", label: "高频考点目录" },
+  { page: "case-drills", label: "高频 34 卡 · 背诵" }
+];
+
+var caseChartInstance = null;
+
+function renderCaseFreqChart() {
+  var canvas = document.getElementById("case-freq-chart");
+  if (!canvas || typeof Chart === "undefined") return;
+  if (caseChartInstance) { try { caseChartInstance.destroy(); } catch (_) {} caseChartInstance = null; }
+  var items = [
+    { name: "架构评估与质量属性", count: 10, tier: "core" },
+    { name: "缓存与数据库性能", count: 10, tier: "core" },
+    { name: "UML 面向对象建模", count: 9, tier: "core" },
+    { name: "微服务 / 云原生 / DDD", count: 6, tier: "high" },
+    { name: "云边端 / 嵌入式架构", count: 5, tier: "high" },
+    { name: "安全架构与等保", count: 2, tier: "mid" },
+    { name: "大数据架构", count: 2, tier: "mid" },
+    { name: "冷门轮换专题", count: 1, tier: "low" }
+  ];
+  var colorMap = { core: "#2563eb", high: "#0ea5e9", mid: "#8b5cf6", low: "#94a3b8" };
+  caseChartInstance = new Chart(canvas.getContext("2d"), {
+    type: "bar",
+    data: {
+      labels: items.map(function (d) { return d.name; }),
+      datasets: [{
+        label: "近 16 场出现次数",
+        data: items.map(function (d) { return d.count; }),
+        backgroundColor: items.map(function (d) { return colorMap[d.tier]; }),
+        borderRadius: 6,
+        barThickness: 18
+      }]
+    },
+    options: {
+      indexAxis: "y",
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: {
+        legend: { display: false },
+        tooltip: {
+          callbacks: {
+            label: function (ctx) {
+              var v = ctx.parsed.x;
+              return " 近 16 场出现 " + v + " 次（" + Math.round((v / 16) * 100) + "%）";
+            }
+          }
+        }
+      },
+      scales: {
+        x: { min: 0, max: 16, ticks: { stepSize: 4, color: "#64748b", font: { size: 12 } }, grid: { color: "rgba(148,163,184,0.16)" } },
+        y: { ticks: { color: "#334155", font: { size: 12, weight: "600" } }, grid: { display: false } }
+      }
+    }
+  });
+}
+
 async function renderCaseStudy(c) {
   c.innerHTML =
-    '<div class="flex-between" style="align-items:flex-start;margin-bottom:14px">' +
-      '<div>' +
-        '<h1 class="page-title" style="margin-bottom:4px">案例分析 · 下午应用技术备考</h1>' +
-        '<div class="page-subtitle">5 道大题（第 1 题必答 + 后 4 题选 2）· 每题 25 分 · 90 分钟 · 45 分及格</div>' +
-      '</div>' +
-      '<button type="button" class="ui-btn ui-btn-primary" onclick="startCasePractice(null)">开始案例实战（随机 5 题）</button>' +
-    '</div>' +
-    '<div style="display:flex;gap:10px;flex-wrap:wrap;margin:0 0 16px">' +
+    renderHubHeader(
+      "案例分析 · 下午应用技术备考",
+      "5 道大题（第 1 题必答 + 后 4 题选 2）· 每题 25 分 · 90 分钟 · 45 分及格",
+      CASE_HUB_TABS,
+      "case-study",
+      '<button type="button" class="ui-btn ui-btn-primary" onclick="startCasePractice(null)">开始案例实战（随机 5 题）</button>'
+    ) +
+    '<div style="display:flex;gap:10px;flex-wrap:wrap;margin:12px 0 16px">' +
       '<span style="padding:6px 14px;border-radius:20px;background:var(--bg-surface-high);font-size:13px;font-weight:600">75 分总分 · 每题 ≤ 30 分钟</span>' +
       '<span style="padding:6px 14px;border-radius:20px;background:#dbeafe;color:#1e40af;font-size:13px;font-weight:600">第 1 题常驻：架构评估与质量属性</span>' +
       '<span style="padding:6px 14px;border-radius:20px;background:#dcfce7;color:#166534;font-size:13px;font-weight:600">高频方向：UML 建模 + Redis 缓存与数据库性能</span>' +
     '</div>' +
     '<div class="stack">' +
+      '<div class="content-card">' +
+        '<div class="content-card-header"><h2 class="content-card-title">📊 近 16 场真题命题方向出题频率</h2><span class="text-muted">2013–2026 系统架构设计师下午场统计</span></div>' +
+        '<div class="content-card-body">' +
+          '<div style="display:flex;gap:18px;flex-wrap:wrap;align-items:stretch">' +
+            '<div style="flex:1.6 1 420px;min-width:280px;height:250px;position:relative"><canvas id="case-freq-chart"></canvas></div>' +
+            '<div style="flex:1 1 240px;display:flex;flex-direction:column;gap:10px;justify-content:center">' +
+              '<div style="padding:12px 14px;border-radius:8px;background:var(--bg-surface-high);border-left:3px solid #2563eb"><div style="font-size:12px;color:var(--text-3)">第一梯队（必拿 50 分基石）</div><div style="font-size:14px;font-weight:700;margin-top:2px">架构评估 + 缓存/数据库 + UML</div><div style="font-size:12px;color:var(--text-2);margin-top:4px">出现率均超 55%，吃透这 3 块基本锁定及格线</div></div>' +
+              '<div style="padding:12px 14px;border-radius:8px;background:var(--bg-surface-high);border-left:3px solid #0ea5e9"><div style="font-size:12px;color:var(--text-3)">第二梯队（四选二提分槽位）</div><div style="font-size:14px;font-weight:700;margin-top:2px">微服务 / 云原生 / 云边端</div><div style="font-size:12px;color:var(--text-2);margin-top:4px">近年热度上升，优先选工程熟悉的微服务/缓存题</div></div>' +
+              '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:2px">' +
+                '<button type="button" class="ui-btn ui-btn-sm" onclick="navigate(\'case-mindmap\')">查看 21 章高频考点目录 →</button>' +
+                '<button type="button" class="ui-btn ui-btn-sm" onclick="navigate(\'case-drills\')">背诵高频 34 卡 →</button>' +
+              '</div>' +
+            '</div>' +
+          '</div>' +
+        '</div>' +
+      '</div>' +
       '<div class="content-card">' +
         '<div class="content-card-header"><h2 class="content-card-title">按方向专项演练</h2><span class="text-muted">完整案例材料 · 机考式作答 · 对照采分点自评</span></div>' +
         '<div class="content-card-body"><div id="case-topic-chips" style="display:flex;flex-wrap:wrap;gap:10px;font-size:14px">加载中...</div></div>' +
@@ -599,6 +675,7 @@ async function renderCaseStudy(c) {
         '<div class="content-card-body" id="case-study-kp"><div class="text-muted">加载常考知识点...</div></div>' +
       '</div>' +
     '</div>';
+  renderCaseFreqChart();
   loadCaseTopics();
   if (typeof loadCaseDrillStats === "function") loadCaseDrillStats();
   fetch("/pages/case-kp.html?v=20261202b").then(function(r) { return r.text(); }).then(function(h) {
@@ -608,6 +685,339 @@ async function renderCaseStudy(c) {
     var box = document.getElementById("case-study-kp");
     if (box) box.innerHTML = '<div style="color:var(--danger-6)">常考知识点加载失败</div>';
   });
+}
+
+/* ===== 案例分析 Tab 2：高频考点目录 (#case-mindmap) ===== */
+var caseMindmapCache = null;
+var caseMindmapState = { part: "all", filter: "all", query: "", expanded: {} };
+
+async function loadCaseMindmapData() {
+  if (caseMindmapCache) return caseMindmapCache;
+  var res = await fetch("/case-mindmap.html");
+  if (!res.ok) throw new Error("无法加载考点目录数据");
+  var html = await res.text();
+  var rawMatch = /const\s+RAW\s*=\s*(\[[\s\S]*?\]);/.exec(html);
+  var oldMatch = /const\s+EXAM_OLD\s*=\s*(\{[\s\S]*?\});/.exec(html);
+  var newMatch = /const\s+EXAM_NEW\s*=\s*(\{[\s\S]*?\});/.exec(html);
+  if (!rawMatch) throw new Error("考点目录数据解析失败");
+  var raw = JSON.parse(rawMatch[1]);
+  var examOld = oldMatch ? (new Function("return " + oldMatch[1]))() : {};
+  var examNew = newMatch ? (new Function("return " + newMatch[1]))() : {};
+  var examKeys = Object.keys(examOld).concat(Object.keys(examNew)).sort(function(a, b) { return b.length - a.length; });
+
+  function getExamBadge(title) {
+    for (var i = 0; i < examKeys.length; i++) {
+      var k = examKeys[i];
+      if (title.indexOf(k + " ") === 0) {
+        return examOld[k] ? { type: "old", text: "已考 " + examOld[k] } : { type: "new", text: examNew[k] + "候选" };
+      }
+    }
+    return null;
+  }
+
+  var chapters = [];
+  var curChapter = null;
+  raw.forEach(function(it) {
+    var t = it.title || "";
+    var label = "";
+    var stars = "";
+    var m = t.match(/（(超级重点|重点|次重点)([★☆]*)）/);
+    if (m) {
+      label = m[1];
+      stars = m[2];
+      t = (t.slice(0, m.index) + t.slice(m.index + m[0].length)).trim();
+    }
+    t = t.replace(/^(\d+(?:\.\d+)*)\.\s*/, "$1 ").trim();
+    var node = { depth: it.depth, title: t, label: label, stars: stars, exam: getExamBadge(t) };
+    if (it.depth === 1) {
+      var part = t.indexOf("上篇-") >= 0 ? "upper" : (t.indexOf("下篇-") >= 0 ? "lower" : "other");
+      var cleanTitle = t.replace(/上篇-|下篇-/, "");
+      curChapter = { id: "ch-" + chapters.length, title: cleanTitle, part: part, label: label, stars: stars, nodes: [] };
+      chapters.push(curChapter);
+    } else if (curChapter) {
+      curChapter.nodes.push(node);
+    }
+  });
+  caseMindmapCache = chapters.filter(function(ch) { return /^\d+ /.test(ch.title) || ch.nodes.length > 0; });
+  caseMindmapCache.slice(0, 3).forEach(function(ch) { caseMindmapState.expanded[ch.id] = true; });
+  return caseMindmapCache;
+}
+
+async function renderCaseMindmap(c) {
+  c.innerHTML =
+    renderHubHeader(
+      "案例分析 · 高频考点目录",
+      "系统架构设计师案例 21 章全考点树 · 含星级权重与 2018–2026 真题考史标记",
+      CASE_HUB_TABS,
+      "case-mindmap",
+      '<button type="button" class="ui-btn ui-btn-sm" onclick="toggleAllCaseChapters(true)">全部展开</button> ' +
+      '<button type="button" class="ui-btn ui-btn-sm" onclick="toggleAllCaseChapters(false)">全部收起</button>'
+    ) +
+    '<div class="stack">' +
+      '<div class="content-card"><div class="content-card-body" style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">' +
+        '<div style="display:flex;gap:6px;flex-wrap:wrap" id="cm-part-tabs">' +
+          '<button type="button" class="ui-btn ui-btn-sm" data-part="all" onclick="setCaseMindmapPart(\'all\')">全部章节</button>' +
+          '<button type="button" class="ui-btn ui-btn-sm" data-part="upper" onclick="setCaseMindmapPart(\'upper\')">上篇 · 架构与建模</button>' +
+          '<button type="button" class="ui-btn ui-btn-sm" data-part="lower" onclick="setCaseMindmapPart(\'lower\')">下篇 · 分布式与工程专题</button>' +
+        '</div>' +
+        '<div style="display:flex;gap:6px;flex-wrap:wrap" id="cm-filter-tabs">' +
+          '<button type="button" class="ui-btn ui-btn-sm" data-fil="all" onclick="setCaseMindmapFilter(\'all\')">全部重点</button>' +
+          '<button type="button" class="ui-btn ui-btn-sm" data-fil="super" onclick="setCaseMindmapFilter(\'super\')">🔥 超级重点</button>' +
+          '<button type="button" class="ui-btn ui-btn-sm" data-fil="old" onclick="setCaseMindmapFilter(\'old\')">📌 已考真题</button>' +
+          '<button type="button" class="ui-btn ui-btn-sm" data-fil="new" onclick="setCaseMindmapFilter(\'new\')">🎯 首考候选</button>' +
+        '</div>' +
+        '<input id="cm-search" type="search" placeholder="搜索考点（如 ATAM / Redis / 哨兵 / 分布式锁）..." value="' + escMem(caseMindmapState.query) + '" oninput="setCaseMindmapQuery(this.value)" style="flex:1;min-width:220px;padding:6px 12px;border:1px solid var(--border-2);border-radius:8px;background:var(--bg-surface);color:var(--text-1);font-size:13px">' +
+      '</div></div>' +
+      '<div id="cm-tree-box"><div class="content-card"><div class="content-card-body text-muted">加载 21 章考点目录...</div></div></div>' +
+    '</div>';
+  try {
+    await loadCaseMindmapData();
+    drawCaseMindmapList();
+  } catch (e) {
+    var box = document.getElementById("cm-tree-box");
+    if (box) box.innerHTML = '<div class="content-card"><div class="content-card-body text-muted">加载失败：' + escMem(e.message || String(e)) + '</div></div>';
+  }
+}
+
+function setCaseMindmapPart(p) { caseMindmapState.part = p; drawCaseMindmapList(); }
+function setCaseMindmapFilter(f) { caseMindmapState.filter = f; drawCaseMindmapList(); }
+function setCaseMindmapQuery(q) { caseMindmapState.query = (q || "").trim().toLowerCase(); drawCaseMindmapList(); }
+function toggleCaseChapter(id) { caseMindmapState.expanded[id] = !caseMindmapState.expanded[id]; drawCaseMindmapList(); }
+function toggleAllCaseChapters(open) {
+  if (!caseMindmapCache) return;
+  caseMindmapCache.forEach(function(ch) { caseMindmapState.expanded[ch.id] = !!open; });
+  drawCaseMindmapList();
+}
+
+function drawCaseMindmapList() {
+  var box = document.getElementById("cm-tree-box");
+  if (!box || !caseMindmapCache) return;
+  document.querySelectorAll("#cm-part-tabs button").forEach(function(b) {
+    var on = b.getAttribute("data-part") === caseMindmapState.part;
+    b.classList.toggle("ui-btn-primary", on);
+  });
+  document.querySelectorAll("#cm-filter-tabs button").forEach(function(b) {
+    var on = b.getAttribute("data-fil") === caseMindmapState.filter;
+    b.classList.toggle("ui-btn-primary", on);
+  });
+
+  var q = caseMindmapState.query;
+  var fil = caseMindmapState.filter;
+  var part = caseMindmapState.part;
+
+  function badgeHtml(label) {
+    if (!label) return "";
+    if (label === "超级重点") return '<span style="padding:1px 8px;border-radius:999px;font-size:11px;font-weight:700;background:#fee2e2;color:#b91c1c">超级重点</span>';
+    if (label === "重点") return '<span style="padding:1px 8px;border-radius:999px;font-size:11px;font-weight:600;background:#dbeafe;color:#1d4ed8">重点</span>';
+    return '<span style="padding:1px 8px;border-radius:999px;font-size:11px;background:var(--bg-surface-high);color:var(--text-3)">次重点</span>';
+  }
+  function examHtml(ex) {
+    if (!ex) return "";
+    if (ex.type === "old") return '<span style="padding:1px 7px;border-radius:6px;font-size:11px;font-weight:600;background:#e0f2fe;color:#0369a1;margin-left:6px">' + escMem(ex.text) + '</span>';
+    return '<span style="padding:1px 7px;border-radius:6px;font-size:11px;font-weight:700;background:#ffedd5;color:#c2410c;margin-left:6px">' + escMem(ex.text) + '</span>';
+  }
+
+  var cards = [];
+  caseMindmapCache.forEach(function(ch) {
+    if (part !== "all" && ch.part !== part) return;
+    var matchedNodes = ch.nodes.filter(function(n) {
+      var okFil = fil === "all" ||
+        (fil === "super" && n.label === "超级重点") ||
+        (fil === "old" && n.exam && n.exam.type === "old") ||
+        (fil === "new" && n.exam && n.exam.type === "new");
+      var okQ = !q || n.title.toLowerCase().indexOf(q) >= 0;
+      return okFil && okQ;
+    });
+    var chSelfMatch = (!q || ch.title.toLowerCase().indexOf(q) >= 0) &&
+      (fil === "all" || (fil === "super" && ch.label === "超级重点"));
+    if (!matchedNodes.length && !chSelfMatch) return;
+
+    var forceOpen = !!(q || fil !== "all");
+    var isOpen = forceOpen || !!caseMindmapState.expanded[ch.id];
+    var listToRender = (q || fil !== "all") ? matchedNodes : ch.nodes;
+
+    var bodyHtml = "";
+    if (isOpen && listToRender.length) {
+      bodyHtml = '<div class="content-card-body" style="padding:12px 16px"><div style="display:flex;flex-direction:column;gap:6px">' +
+        listToRender.map(function(n) {
+          var indent = Math.max(0, n.depth - 2) * 20;
+          var isSub = n.depth === 2;
+          return '<div style="margin-left:' + indent + 'px;padding:' + (isSub ? '6px 10px' : '4px 10px') + ';border-left:2px solid ' + (isSub ? 'var(--primary-5)' : 'var(--border-2)') + ';background:' + (isSub ? 'var(--bg-surface-high)' : 'transparent') + ';border-radius:0 6px 6px 0;display:flex;align-items:center;gap:8px;flex-wrap:wrap">' +
+            '<span style="font-size:' + (isSub ? '14px;font-weight:600;color:var(--text-1)' : '13px;color:var(--text-2)') + '">' + escMem(n.title) + '</span>' +
+            badgeHtml(n.label) + examHtml(n.exam) +
+          '</div>';
+        }).join("") +
+      '</div></div>';
+    }
+
+    cards.push(
+      '<div class="content-card" style="margin-bottom:10px">' +
+        '<div class="content-card-header" style="cursor:pointer;user-select:none" onclick="toggleCaseChapter(\'' + ch.id + '\')">' +
+          '<div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">' +
+            '<span style="font-size:12px;color:var(--text-3)">' + (isOpen ? "▼" : "▶") + '</span>' +
+            '<h2 class="content-card-title" style="margin:0">' + escMem(ch.title) + '</h2>' +
+            badgeHtml(ch.label) +
+          '</div>' +
+          '<span class="text-muted" style="font-size:12px">' + listToRender.length + ' 个知识点</span>' +
+        '</div>' +
+        bodyHtml +
+      '</div>'
+    );
+  });
+
+  box.innerHTML = cards.length
+    ? cards.join("")
+    : '<div class="content-card"><div class="content-card-body state-empty"><p>没有匹配当前筛选条件的考点</p></div></div>';
+}
+
+/* ===== 案例分析 Tab 3：高频 34 卡 · 专题背诵 (#case-drills) ===== */
+var caseDrillsCache = null;
+var caseDrillsState = { sec: "all", filter: "all", query: "", openIds: {} };
+
+function getCaseDrillsDone() {
+  try { return JSON.parse(localStorage.getItem("yc-done") || "{}"); } catch (_) { return {}; }
+}
+function saveCaseDrillsDone(done) {
+  try { localStorage.setItem("yc-done", JSON.stringify(done)); } catch (_) {}
+}
+
+async function loadCaseDrillsData() {
+  if (caseDrillsCache) return caseDrillsCache;
+  var res = await fetch("/case-drills.html");
+  if (!res.ok) throw new Error("无法加载高频 34 卡数据");
+  var html = await res.text();
+  var start = html.indexOf("const SEC = [");
+  var end = html.indexOf("/* ============ 渲染与交互", start);
+  if (start < 0 || end < 0) throw new Error("34 卡数据解析失败");
+  var expr = html.slice(start + "const SEC = ".length, end).trim().replace(/;\s*$/, "");
+  caseDrillsCache = (new Function("return " + expr))();
+  return caseDrillsCache;
+}
+
+async function renderCaseDrills(c) {
+  c.innerHTML =
+    renderHubHeader(
+      "案例分析 · 高频 34 卡专题背诵",
+      "覆盖 10 大经典案例专题 + Redis 首考候选 5 卡 · 勾选进度保存在本机",
+      CASE_HUB_TABS,
+      "case-drills",
+      '<button type="button" class="ui-btn ui-btn-sm" onclick="toggleAllCaseDrillsAnswers(true)">展开全部答案</button> ' +
+      '<button type="button" class="ui-btn ui-btn-sm" onclick="toggleAllCaseDrillsAnswers(false)">收起全部</button>'
+    ) +
+    '<div class="stack">' +
+      '<div class="content-card"><div class="content-card-body">' +
+        '<div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:10px">' +
+          '<div style="font-size:14px;font-weight:700" id="cd-progress-text">已掌握 0 / 34 张卡片</div>' +
+          '<div style="flex:1;min-width:180px;max-width:360px;height:8px;border-radius:999px;background:var(--bg-surface-high);overflow:hidden"><div id="cd-progress-bar" style="height:100%;width:0%;background:var(--success-6,#16a34a);transition:width .25s"></div></div>' +
+        '</div>' +
+        '<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px">' +
+          '<div style="display:flex;gap:6px;flex-wrap:wrap" id="cd-filter-tabs">' +
+            '<button type="button" class="ui-btn ui-btn-sm" data-fil="all" onclick="setCaseDrillsFilter(\'all\')">全部</button>' +
+            '<button type="button" class="ui-btn ui-btn-sm" data-fil="pr1" onclick="setCaseDrillsFilter(\'pr1\')">🔥 必背</button>' +
+            '<button type="button" class="ui-btn ui-btn-sm" data-fil="pr2" onclick="setCaseDrillsFilter(\'pr2\')">⭐ 重点</button>' +
+            '<button type="button" class="ui-btn ui-btn-sm" data-fil="todo" onclick="setCaseDrillsFilter(\'todo\')">未掌握</button>' +
+            '<button type="button" class="ui-btn ui-btn-sm" data-fil="done" onclick="setCaseDrillsFilter(\'done\')">已掌握</button>' +
+          '</div>' +
+          '<input id="cd-search" type="search" placeholder="搜索案例卡片（如 Redis / Kafka / 质量属性 / WebSocket）..." value="' + escMem(caseDrillsState.query) + '" oninput="setCaseDrillsQuery(this.value)" style="flex:1;min-width:220px;padding:6px 12px;border:1px solid var(--border-2);border-radius:8px;background:var(--bg-surface);color:var(--text-1);font-size:13px">' +
+        '</div>' +
+        '<div style="display:flex;gap:6px;flex-wrap:wrap" id="cd-sec-tabs"></div>' +
+      '</div></div>' +
+      '<div id="cd-cards-box"><div class="content-card"><div class="content-card-body text-muted">加载高频 34 卡...</div></div></div>' +
+    '</div>';
+  try {
+    await loadCaseDrillsData();
+    drawCaseDrillsList();
+  } catch (e) {
+    var box = document.getElementById("cd-cards-box");
+    if (box) box.innerHTML = '<div class="content-card"><div class="content-card-body text-muted">加载失败：' + escMem(e.message || String(e)) + '</div></div>';
+  }
+}
+
+function setCaseDrillsSec(s) { caseDrillsState.sec = s; drawCaseDrillsList(); }
+function setCaseDrillsFilter(f) { caseDrillsState.filter = f; drawCaseDrillsList(); }
+function setCaseDrillsQuery(q) { caseDrillsState.query = (q || "").trim().toLowerCase(); drawCaseDrillsList(); }
+function toggleCaseDrillAnswer(id) { caseDrillsState.openIds[id] = !caseDrillsState.openIds[id]; drawCaseDrillsList(); }
+function toggleAllCaseDrillsAnswers(open) {
+  if (!caseDrillsCache) return;
+  caseDrillsCache.forEach(function(s) { s.cards.forEach(function(card) { caseDrillsState.openIds[card.id] = !!open; }); });
+  drawCaseDrillsList();
+}
+function toggleCaseDrillDone(id) {
+  var done = getCaseDrillsDone();
+  if (done[id]) delete done[id]; else done[id] = true;
+  saveCaseDrillsDone(done);
+  drawCaseDrillsList();
+}
+
+function drawCaseDrillsList() {
+  var box = document.getElementById("cd-cards-box");
+  var secBar = document.getElementById("cd-sec-tabs");
+  if (!box || !caseDrillsCache) return;
+  var done = getCaseDrillsDone();
+  var totalCards = 0, doneCards = 0;
+  caseDrillsCache.forEach(function(s) {
+    s.cards.forEach(function(card) {
+      totalCards++;
+      if (done[card.id]) doneCards++;
+    });
+  });
+  var pt = document.getElementById("cd-progress-text");
+  var pb = document.getElementById("cd-progress-bar");
+  if (pt) pt.textContent = "已掌握 " + doneCards + " / " + totalCards + " 张卡片（" + (totalCards ? Math.round((doneCards / totalCards) * 100) : 0) + "%）";
+  if (pb) pb.style.width = (totalCards ? Math.round((doneCards / totalCards) * 100) : 0) + "%";
+
+  document.querySelectorAll("#cd-filter-tabs button").forEach(function(b) {
+    b.classList.toggle("ui-btn-primary", b.getAttribute("data-fil") === caseDrillsState.filter);
+  });
+
+  if (secBar) {
+    var secBtns = ['<button type="button" class="ui-btn ui-btn-sm ' + (caseDrillsState.sec === "all" ? "ui-btn-primary" : "") + '" onclick="setCaseDrillsSec(\'all\')">全部专题</button>'];
+    caseDrillsCache.forEach(function(s) {
+      secBtns.push('<button type="button" class="ui-btn ui-btn-sm ' + (caseDrillsState.sec === s.id ? "ui-btn-primary" : "") + '" onclick="setCaseDrillsSec(\'' + s.id + '\')">' + escMem(s.name) + ' (' + s.cards.length + ')</button>');
+    });
+    secBar.innerHTML = secBtns.join("");
+  }
+
+  var q = caseDrillsState.query;
+  var fil = caseDrillsState.filter;
+  var html = "";
+  caseDrillsCache.forEach(function(s) {
+    if (caseDrillsState.sec !== "all" && caseDrillsState.sec !== s.id) return;
+    var matched = s.cards.filter(function(card) {
+      var isD = !!done[card.id];
+      var okF = fil === "all" || (fil === "pr1" && s.pr === 1) || (fil === "pr2" && s.pr === 2) || (fil === "todo" && !isD) || (fil === "done" && isD);
+      var okQ = !q || (card.t + " " + card.cue + " " + card.a + " " + s.full).toLowerCase().indexOf(q) >= 0;
+      return okF && okQ;
+    });
+    if (!matched.length) return;
+    var prLabel = s.pr === 1 ? "必背" : (s.pr === 2 ? "重点" : "次重点");
+    var prStyle = s.pr === 1 ? "background:#fee2e2;color:#b91c1c" : (s.pr === 2 ? "background:#dbeafe;color:#1d4ed8" : "background:var(--bg-surface-high);color:var(--text-3)");
+    html += '<div style="font-size:15px;font-weight:700;margin:14px 0 8px;display:flex;align-items:center;gap:8px;flex-wrap:wrap">' +
+      '<span>' + escMem(s.full) + '</span>' +
+      '<span style="padding:1px 8px;border-radius:999px;font-size:11px;' + prStyle + '">' + prLabel + '</span>' +
+    '</div>';
+    matched.forEach(function(card) {
+      var isD = !!done[card.id];
+      var isOpen = !!caseDrillsState.openIds[card.id];
+      html += '<div class="content-card" style="margin-bottom:10px;border-left:3px solid ' + (isD ? 'var(--success-6,#16a34a)' : 'var(--primary-5)') + ';opacity:' + (isD ? '0.88' : '1') + '">' +
+        '<div class="content-card-body" style="padding:14px 16px">' +
+          '<div style="display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap">' +
+            '<div style="flex:1;min-width:220px">' +
+              '<div style="font-size:15px;font-weight:700;color:var(--text-1)">' + escMem(card.t) + ' <span class="text-muted" style="font-size:12px;font-weight:500;margin-left:4px">' + card.id.toUpperCase() + '</span></div>' +
+              '<div style="font-size:13px;color:var(--text-2);margin-top:4px">' + escMem(card.cue) + '</div>' +
+            '</div>' +
+            '<div style="display:flex;gap:8px;flex-shrink:0">' +
+              '<button type="button" class="ui-btn ui-btn-sm ' + (isOpen ? 'ui-btn-primary' : '') + '" onclick="toggleCaseDrillAnswer(\'' + card.id + '\')">' + (isOpen ? '收起答案' : '查看答案') + '</button>' +
+              '<button type="button" class="ui-btn ui-btn-sm" style="' + (isD ? 'background:var(--success-1,#dcfce7);color:var(--success-6,#16a34a);border-color:var(--success-4,#86efac)' : '') + '" onclick="toggleCaseDrillDone(\'' + card.id + '\')">' + (isD ? '✓ 已掌握' : '标记已背') + '</button>' +
+            '</div>' +
+          '</div>' +
+          (isOpen ? '<div class="material-body" style="margin-top:12px;padding-top:12px;border-top:1px solid var(--border-1)">' + card.a + '</div>' : '') +
+        '</div>' +
+      '</div>';
+    });
+  });
+
+  box.innerHTML = html || '<div class="content-card"><div class="content-card-body state-empty"><p>没有匹配当前条件的背诵卡片</p></div></div>';
 }
 
 /* ===== 案例分析专项辅助 ===== */
@@ -830,7 +1240,7 @@ function renderQuizSheet() {
     if (q.answered === true) {
       histClass = q.lastCorrect === true ? ' hist-correct' : ' hist-wrong';
     }
-    return '<button type="button" id="sheet-' + i + '" class="sheet-cell' + histClass + '" aria-label="第 ' + (i+1) + ' 题" style="position:relative;width:100%;min-height:36px;aspect-ratio:1;display:flex;align-items:center;justify-content:center;border:1.5px solid var(--border-2);border-radius:6px;font-size:12px;font-weight:600;cursor:pointer;background:var(--bg-card);color:var(--text-1);transition:background .2s,border-color .2s,color .2s,transform .2s;user-select:none" onclick="quizState.currentIdx=' + i + ';showQuestion()">' + (i+1) + '</button>';
+    return '<button type="button" id="sheet-' + i + '" class="sheet-cell' + histClass + '" aria-label="第 ' + (i+1) + ' 题" style="position:relative;width:36px;height:36px;display:flex;align-items:center;justify-content:center;border:1.5px solid var(--border-2);border-radius:6px;font-size:12px;font-weight:600;cursor:pointer;background:var(--bg-card);color:var(--text-1);transition:background .2s,border-color .2s,color .2s,transform .2s;user-select:none" onclick="quizState.currentIdx=' + i + ';showQuestion()">' + (i+1) + '</button>';
   }).join("");
 }
 
@@ -916,7 +1326,13 @@ function showQuestion() {
   var q = quizState.questions[i];
   if (!q) return;
   document.getElementById("quiz-q-num").textContent = "第 " + (i+1) + "/" + quizState.questions.length + " 题";
-  document.getElementById("quiz-q-source").textContent = (q.source === "CHEKO_SUPP" ? "系分补充" : (q.source || q.examYear || ""));
+  var srcEl = document.getElementById("quiz-q-source");
+  if (srcEl) {
+    var internalSources = { STARTER: 1, GITHUB: 1, MANUAL: 1, PDF: 1, IMPORT: 1 };
+    var rawSrc = q.source === "CHEKO_SUPP" ? "系分补充" : (q.examYear || (q.source && !internalSources[String(q.source).toUpperCase()] ? q.source : ""));
+    srcEl.textContent = rawSrc;
+    srcEl.style.display = rawSrc ? "" : "none";
+  }
   var histEl = document.getElementById("quiz-q-history");
   if (histEl) {
     if (q.answered === true) {
